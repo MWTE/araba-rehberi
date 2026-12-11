@@ -13,7 +13,7 @@
             <h1>Araç Senaryo Rehberi</h1>
         </div>
         <div class="sag-arama">
-            <input type="text" id="aramaGirdisi" placeholder="Marka, bütçe, yakıt, vites ara...">
+            <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, donanım, bütçe ara...">
         </div>
     </header>
 
@@ -26,26 +26,10 @@
         const satirListesi = document.getElementById('satirListesi');
         const aramaGirdisi = document.getElementById('aramaGirdisi');
 
-        function sonAltiAyTarihiGetir() {
-            const bugun = new Date();
-            const altiAyOnce = new Date();
-            altiAyOnce.setMonth(bugun.getMonth() - 6);
-
-            const formatla = (tarih) => {
-                const gun = String(tarih.getDate()).padStart(2, '0');
-                const ay = String(tarih.getMonth() + 1).padStart(2, '0');
-                const yil = tarih.getFullYear();
-                return `${gun}.${ay}.${yil}`;
-            };
-
-            return `${formatla(altiAyOnce)} - ${formatla(bugun)}`;
-        }
-
         function oynaticiAcKapat(index, buton) {
             const mevcutKutu = document.getElementById(`oynatici-${index}`);
             const acikMi = mevcutKutu.classList.contains('acik');
 
-            // Önce varsa diğer açık oynatıcıları kapat (sayfa temiz kalsın)
             document.querySelectorAll('.gomulu-oynatici-alani.acik').forEach(kutu => {
                 kutu.classList.remove('acik');
                 kutu.innerHTML = '';
@@ -55,7 +39,6 @@
                 btn.classList.remove('aktif-btn');
             });
 
-            // Eğer zaten açıksa kapatmış olduk, çık
             if (acikMi) return;
 
             const item = videoVerileri[index];
@@ -86,43 +69,75 @@
                 return;
             }
 
-            const guncelTarihAraligi = sonAltiAyTarihiGetir();
-
             liste.forEach((item) => {
-                // Orijinal dizideki sırasını bul (filtreleme yapıldığında doğru videoyu açması için)
                 const gercekIndex = videoVerileri.indexOf(item);
-
                 const kapsayici = document.createElement('div');
                 kapsayici.className = 'satir-kapsayici';
 
-                const gosterilecekTarih = item.tarihAraligi ? item.tarihAraligi : guncelTarihAraligi;
                 const butonMetni = `Kesiti İzle (${item.dakikaMetni}) ▶`;
 
                 kapsayici.innerHTML = `
-                    <div class="veri-satiri">
-                        <div class="hucre tarih-hucre">
-                            <span class="etiket-kucuk">Dönem (Son 6 Ay)</span>
-                            <strong>${gosterilecekTarih}</strong>
+                    <!-- 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu (Seçenek B) -->
+                    <div class="hikaye-bolumu">
+                        <div class="hikaye-icerik">
+                            <span class="hikaye-etiket">Kullanıcı Hikayesi</span>
+                            <p class="hikaye-metni">“${item.hikaye}”</p>
                         </div>
-                        <div class="hucre fiyat-hucre">
-                            <span class="etiket-kucuk">Fiyat Aralığı</span>
-                            <strong>${item.fiyat}</strong>
-                        </div>
-                        <div class="hucre yakit-hucre">
-                            <span class="etiket-kucuk">Yakıt</span>
-                            <span>${item.yakit}</span>
-                        </div>
-                        <div class="hucre arac-hucre">
-                            <span class="etiket-kucuk">Araç & Vites</span>
-                            <strong>${item.markaModel} (${item.yilAraligi}) • ${item.vites}</strong>
-                        </div>
-                        <div class="hucre link-hucre">
+                        <div class="hikaye-aksiyon">
                             <button type="button" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
                                 ${butonMetni}
                             </button>
                         </div>
                     </div>
+
+                    <!-- Gömülü Oynatıcı (Tıklanınca açılır) -->
                     <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
+
+                    <!-- 2. ORTA KATMAN: 7 Sütunlu Teknik ve Fiyat Şeridi -->
+                    <div class="veri-satiri">
+                        <div class="hucre model-hucre">
+                            <span class="etiket-kucuk">Marka / Model / Kasa</span>
+                            <strong>${item.markaModel}</strong>
+                        </div>
+                        <div class="hucre">
+                            <span class="etiket-kucuk">Yıl Aralığı</span>
+                            <span>${item.yilAraligi}</span>
+                        </div>
+                        <div class="hucre">
+                            <span class="etiket-kucuk">KM Aralığı</span>
+                            <span>${item.kmAraligi}</span>
+                        </div>
+                        <div class="hucre">
+                            <span class="etiket-kucuk">Yakıt</span>
+                            <span>${item.yakit}</span>
+                        </div>
+                        <div class="hucre">
+                            <span class="etiket-kucuk">Motor Gücü</span>
+                            <span>${item.motorGucu}</span>
+                        </div>
+                        <div class="hucre">
+                            <span class="etiket-kucuk">Şanzıman</span>
+                            <span>${item.sanziman}</span>
+                        </div>
+                        <div class="hucre fiyat-hucre">
+                            <span class="etiket-kucuk">Tavsiye Edilen Fiyat</span>
+                            <strong>${item.fiyat}</strong>
+                        </div>
+                    </div>
+
+                    <!-- 3. ALT KATMAN: 2 Sütunlu (3 + 3 Maddeli) Detay Bilgiler -->
+                    <div class="detay-bolumu">
+                        <div class="detay-sutun">
+                            <div class="detay-madde"><strong>Tutulan Donanım:</strong> ${item.tutulanDonanim}</div>
+                            <div class="detay-madde"><strong>Kasa Tipi:</strong> ${item.kasaTipi}</div>
+                            <div class="detay-madde"><strong>Ortalama Yakıt Tüketimi:</strong> ${item.yakitTuketimi}</div>
+                        </div>
+                        <div class="detay-sutun">
+                            <div class="detay-madde"><strong>Şanzıman Tipi & Karakteri:</strong> ${item.sanzimanDetay}</div>
+                            <div class="detay-madde"><strong>Kritik Kontrol Noktası:</strong> ${item.kontrolNoktasi}</div>
+                            <div class="detay-madde"><strong>İkinci El Satış Hızı:</strong> ${item.satisHizi}</div>
+                        </div>
+                    </div>
                 `;
                 satirListesi.appendChild(kapsayici);
             });
@@ -136,7 +151,7 @@
             }
             const kelimeler = aranan.split(' ');
             const filtrelenen = videoVerileri.filter(item => {
-                const havuz = `${item.fiyat} ${item.yakit} ${item.markaModel} ${item.yilAraligi} ${item.vites} ${item.kanal || ''}`.toLowerCase();
+                const havuz = `${item.hikaye} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi}`.toLowerCase();
                 return kelimeler.every(k => havuz.includes(k));
             });
             satirlariCiz(filtrelenen);
