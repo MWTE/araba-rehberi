@@ -17,21 +17,22 @@ html, body {
 .ust-bar {
     background-color: #ffffff;
     border-bottom: 1px solid #dcdcd6;
-    padding: 14px 24px;
+    padding: 14px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
 }
 
 .baslik-grubu h1 {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: #141715;
+    white-space: nowrap;
 }
 
 .sag-arama input {
-    width: 270px;
+    width: 240px;
     padding: 7px 12px;
     font-size: 0.85rem;
     border: 1px solid #c8c8c0;
@@ -48,8 +49,8 @@ html, body {
 /* Liste Alanı */
 .liste-alani {
     max-width: 1200px;
-    margin: 22px auto;
-    padding: 0 16px;
+    margin: 20px auto;
+    padding: 0 14px;
 }
 
 .satir-konteyner {
@@ -66,19 +67,15 @@ html, body {
     overflow: hidden;
 }
 
-.satir-kapsayici:hover {
-    border-color: #b4b4aa;
-}
-
 /* 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu */
 .hikaye-bolumu {
-    padding: 14px 20px;
+    padding: 14px 18px;
     background-color: #fcfcfa;
     border-bottom: 1px solid #eeeeea;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 16px;
+    gap: 14px;
 }
 
 .hikaye-icerik {
@@ -109,9 +106,9 @@ html, body {
     background-color: #f0f2ef;
     color: #1b4332;
     border: 1px solid #cfd6ce;
-    padding: 6px 12px;
+    padding: 6px 11px;
     border-radius: 4px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
@@ -133,7 +130,7 @@ html, body {
     display: none;
     background-color: #141715;
     border-bottom: 1px solid #dcdcd6;
-    padding: 16px;
+    padding: 14px;
 }
 
 .gomulu-oynatici-alani.acik {
@@ -161,24 +158,24 @@ html, body {
 
 /* 2. ORTA KATMAN: 7 Sütunlu Teknik ve Fiyat Şeridi */
 .veri-satiri {
-    padding: 12px 20px;
+    padding: 12px 18px;
     border-bottom: 1px solid #eeeeea;
     display: grid;
-    grid-template-columns: 1.7fr 0.9fr 1.2fr 0.7fr 0.75fr 0.85fr 1.4fr;
+    grid-template-columns: 1.7fr 0.9fr 1.2fr 0.7fr 0.75fr 0.85fr 1.45fr;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
 }
 
 .hucre {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     min-width: 0;
 }
 
 .etiket-kucuk {
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     color: #707571;
     margin-bottom: 2px;
 }
@@ -188,7 +185,6 @@ html, body {
     color: #141715;
 }
 
-/* Tavsiye Edilen Fiyat: Kalın ve Okunaklı Punto */
 .fiyat-hucre strong {
     font-size: 0.96rem;
     font-weight: 700;
@@ -197,17 +193,17 @@ html, body {
 
 /* 3. ALT KATMAN: Kutucuksuz 2 Sütunlu (3 + 3 Maddeli) Detay Bilgiler */
 .detay-bolumu {
-    padding: 14px 20px;
+    padding: 14px 18px;
     background-color: #ffffff;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 64px; /* Yan yana iki sütun arası geniş boşluk */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 48px;
 }
 
 .detay-sutun {
     display: flex;
     flex-direction: column;
-    gap: 12px; /* Maddeler arası 1 satır/imleç boyu boşluk */
+    gap: 14px;
 }
 
 .detay-madde {
@@ -230,11 +226,36 @@ html, body {
     border-radius: 5px;
 }
 
-/* Tablet ve Telefon Ekran Uyumu (Sağa-sola kayma olmadan tam sığma) */
-@media (max-width: 900px) {
+/* Tablet ve Telefon Ekran Uyumu (Sağa-sola kayma olmadan yan yana düzen) */
+@media (max-width: 820px) {
     .veri-satiri {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px 6px;
+    }
+    .model-hucre {
+        grid-column: span 2;
+    }
+    .fiyat-hucre {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 540px) {
+    .ust-bar {
+        padding: 12px 14px;
+    }
+    .sag-arama input {
+        width: 170px;
+    }
+    .hikaye-bolumu {
+        flex-direction: column;
+        gap: 8px;
+        padding: 12px 14px;
+    }
+    .veri-satiri {
+        padding: 10px 14px;
         grid-template-columns: repeat(3, 1fr);
-        gap: 10px 8px;
+        gap: 8px 4px;
     }
     .model-hucre {
         grid-column: 1 / -1;
@@ -242,36 +263,21 @@ html, body {
     .fiyat-hucre {
         grid-column: span 2;
     }
-}
-
-@media (max-width: 600px) {
-    .ust-bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 16px;
-    }
-    .sag-arama input {
-        width: 100%;
-    }
-    .hikaye-bolumu {
-        flex-direction: column;
-        gap: 10px;
-        padding: 12px 16px;
-    }
-    .veri-satiri {
-        padding: 12px 16px;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px 6px;
-    }
     .hucre {
-        font-size: 0.81rem;
+        font-size: 0.78rem;
+    }
+    .etiket-kucuk {
+        font-size: 0.64rem;
     }
     .fiyat-hucre strong {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
     }
     .detay-bolumu {
-        padding: 12px 16px;
-        flex-direction: column;
-        gap: 12px;
+        padding: 12px 14px;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 16px;
+    }
+    .detay-madde {
+        font-size: 0.78rem;
     }
 }
