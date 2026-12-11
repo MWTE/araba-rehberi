@@ -26,7 +26,6 @@
         const satirListesi = document.getElementById('satirListesi');
         const aramaGirdisi = document.getElementById('aramaGirdisi');
 
-        // Bugünün ve 6 ay öncesinin tarihini GG.AA.YYYY formatında üretir
         function sonAltiAyTarihiGetir() {
             const bugun = new Date();
             const altiAyOnce = new Date();
@@ -42,6 +41,43 @@
             return `${formatla(altiAyOnce)} - ${formatla(bugun)}`;
         }
 
+        function oynaticiAcKapat(index, buton) {
+            const mevcutKutu = document.getElementById(`oynatici-${index}`);
+            const acikMi = mevcutKutu.classList.contains('acik');
+
+            // Önce varsa diğer açık oynatıcıları kapat (sayfa temiz kalsın)
+            document.querySelectorAll('.gomulu-oynatici-alani.acik').forEach(kutu => {
+                kutu.classList.remove('acik');
+                kutu.innerHTML = '';
+            });
+            document.querySelectorAll('.video-link-btn').forEach(btn => {
+                btn.textContent = btn.getAttribute('data-varsayilan-metin');
+                btn.classList.remove('aktif-btn');
+            });
+
+            // Eğer zaten açıksa kapatmış olduk, çık
+            if (acikMi) return;
+
+            const item = videoVerileri[index];
+            const bitisParametresi = item.bitisSaniye ? `&end=${item.bitisSaniye}` : '';
+            const embedUrl = `https://www.youtube.com/embed/${item.videoId}?start=${item.baslangicSaniye}${bitisParametresi}&autoplay=1&rel=0`;
+
+            mevcutKutu.innerHTML = `
+                <div class="video-oran-kutusu">
+                    <iframe 
+                        src="${embedUrl}" 
+                        title="${item.markaModel} Kesiti" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            `;
+            mevcutKutu.classList.add('acik');
+            buton.textContent = 'Oynatıcıyı Kapat ✕';
+            buton.classList.add('aktif-btn');
+        }
+
         function satirlariCiz(liste) {
             satirListesi.innerHTML = '';
 
@@ -52,37 +88,43 @@
 
             const guncelTarihAraligi = sonAltiAyTarihiGetir();
 
-            liste.forEach(item => {
-                const satir = document.createElement('div');
-                satir.className = 'veri-satiri';
-                
-                const gosterilecekTarih = item.tarihAraligi ? item.tarihAraligi : guncelTarihAraligi;
-                const youtubeTamLink = `https://www.youtube.com/watch?v=${item.videoId}&t=${item.baslangicSaniye}s`;
+            liste.forEach((item) => {
+                // Orijinal dizideki sırasını bul (filtreleme yapıldığında doğru videoyu açması için)
+                const gercekIndex = videoVerileri.indexOf(item);
 
-                satir.innerHTML = `
-                    <div class="hucre tarih-hucre">
-                        <span class="etiket-kucuk">Dönem (Son 6 Ay)</span>
-                        <strong>${gosterilecekTarih}</strong>
+                const kapsayici = document.createElement('div');
+                kapsayici.className = 'satir-kapsayici';
+
+                const gosterilecekTarih = item.tarihAraligi ? item.tarihAraligi : guncelTarihAraligi;
+                const butonMetni = `Kesiti İzle (${item.dakikaMetni}) ▶`;
+
+                kapsayici.innerHTML = `
+                    <div class="veri-satiri">
+                        <div class="hucre tarih-hucre">
+                            <span class="etiket-kucuk">Dönem (Son 6 Ay)</span>
+                            <strong>${gosterilecekTarih}</strong>
+                        </div>
+                        <div class="hucre fiyat-hucre">
+                            <span class="etiket-kucuk">Fiyat Aralığı</span>
+                            <strong>${item.fiyat}</strong>
+                        </div>
+                        <div class="hucre yakit-hucre">
+                            <span class="etiket-kucuk">Yakıt</span>
+                            <span>${item.yakit}</span>
+                        </div>
+                        <div class="hucre arac-hucre">
+                            <span class="etiket-kucuk">Araç & Vites</span>
+                            <strong>${item.markaModel} (${item.yilAraligi}) • ${item.vites}</strong>
+                        </div>
+                        <div class="hucre link-hucre">
+                            <button type="button" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
+                                ${butonMetni}
+                            </button>
+                        </div>
                     </div>
-                    <div class="hucre fiyat-hucre">
-                        <span class="etiket-kucuk">Fiyat Aralığı</span>
-                        <strong>${item.fiyat}</strong>
-                    </div>
-                    <div class="hucre yakit-hucre">
-                        <span class="etiket-kucuk">Yakıt</span>
-                        <span>${item.yakit}</span>
-                    </div>
-                    <div class="hucre arac-hucre">
-                        <span class="etiket-kucuk">Araç & Vites</span>
-                        <strong>${item.markaModel} (${item.yilAraligi}) • ${item.vites}</strong>
-                    </div>
-                    <div class="hucre link-hucre">
-                        <a href="${youtubeTamLink}" target="_blank" rel="noopener noreferrer" class="video-link-btn">
-                            Kesiti İzle (${item.dakikaMetni}) ↗
-                        </a>
-                    </div>
+                    <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
                 `;
-                satirListesi.appendChild(satir);
+                satirListesi.appendChild(kapsayici);
             });
         }
 
