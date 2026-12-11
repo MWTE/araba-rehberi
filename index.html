@@ -1,100 +1,107 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senaryoya Göre Araç Rehberi | Gerçek Kullanıcı & Uzman Kesitleri</title>
+    <title>Senaryoya Göre Araç Rehberi</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <header class="ust-alan">
-        <h1>Senaryonu Yaz, Kanıtlı Cevabı İzle</h1>
-        <p>Bütçeni, kullanım amacını veya aklındaki modeli yaz; güvenilir otomobil kanallarının tam ilgili saniyesini izle.</p>
-        
-        <div class="arama-kutusu">
-            <input type="text" id="aramaGirdisi" placeholder="Örn: 700 bin, uzun yol, otomatik, az yakan, masrafsız...">
+    <header class="ust-bar">
+        <div class="baslik-grubu">
+            <h1>Araç Senaryo Rehberi</h1>
         </div>
-
-        <div class="hizli-etiketler">
-            <button onclick="etiketAra('700 bin')">700 Bin TL Bandı</button>
-            <button onclick="etiketAra('uzun yol')">Uzun Yol</button>
-            <button onclick="etiketAra('masrafsız')">Masrafsız / Sorunsuz</button>
-            <button onclick="etiketAra('aile')">Aile / Geniş Bagaj</button>
-            <button onclick="etiketAra('')">Tümünü Göster</button>
+        <div class="sag-arama">
+            <input type="text" id="aramaGirdisi" placeholder="Marka, bütçe, yakıt, vites ara...">
         </div>
     </header>
 
-    <main class="icerik-alani">
-        <div id="sonucSayisi" class="bilgi-cubugu"></div>
-        <div id="kartListesi" class="kart-izgarasi"></div>
+    <main class="liste-alani">
+        <div id="satirListesi" class="satir-konteyner"></div>
     </main>
 
     <script src="veriler.js"></script>
     <script>
-        const kartListesi = document.getElementById('kartListesi');
+        const satirListesi = document.getElementById('satirListesi');
         const aramaGirdisi = document.getElementById('aramaGirdisi');
-        const sonucSayisi = document.getElementById('sonucSayisi');
 
-        function kartlariCiz(liste) {
-            kartListesi.innerHTML = '';
-            sonucSayisi.textContent = `${liste.length} adet uzman kesiti bulundu`;
+        // Bugünün ve 6 ay öncesinin tarihini GG.AA.YYYY formatında üretir
+        function sonAltiAyTarihiGetir() {
+            const bugun = new Date();
+            const altiAyOnce = new Date();
+            altiAyOnce.setMonth(bugun.getMonth() - 6);
+
+            const formatla = (tarih) => {
+                const gun = String(tarih.getDate()).padStart(2, '0');
+                const ay = String(tarih.getMonth() + 1).padStart(2, '0');
+                const yil = tarih.getFullYear();
+                return `${gun}.${ay}.${yil}`;
+            };
+
+            return `${formatla(altiAyOnce)} - ${formatla(bugun)}`;
+        }
+
+        function satirlariCiz(liste) {
+            satirListesi.innerHTML = '';
 
             if (liste.length === 0) {
-                kartListesi.innerHTML = '<p class="bos-mesaj">Bu kriterlere uygun kesit henüz eklenmedi. Farklı kelimelerle tekrar deneyin.</p>';
+                satirListesi.innerHTML = '<div class="bos-satir">Aranan kritere uygun kayıt bulunamadı.</div>';
                 return;
             }
 
+            const guncelTarihAraligi = sonAltiAyTarihiGetir();
+
             liste.forEach(item => {
-                const kart = document.createElement('article');
-                kart.className = 'video-karti';
-                kart.innerHTML = `
-                    <div class="video-cerceve">
-                        <iframe 
-                            src="https://www.youtube.com/embed/${item.videoId}?start=${item.baslangicSaniye}&rel=0" 
-                            title="${item.baslik}" 
-                            frameborder="0" 
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                            allowfullscreen>
-                        </iframe>
+                const satir = document.createElement('div');
+                satir.className = 'veri-satiri';
+                
+                const gosterilecekTarih = item.tarihAraligi ? item.tarihAraligi : guncelTarihAraligi;
+                const youtubeTamLink = `https://www.youtube.com/watch?v=${item.videoId}&t=${item.baslangicSaniye}s`;
+
+                satir.innerHTML = `
+                    <div class="hucre tarih-hucre">
+                        <span class="etiket-kucuk">Dönem (Son 6 Ay)</span>
+                        <strong>${gosterilecekTarih}</strong>
                     </div>
-                    <div class="kart-detay">
-                        <div class="ust-etiketler">
-                            <span class="butce-etiketi">${item.butce}</span>
-                            <span class="kanal-adi">Kanal: ${item.kanal}</span>
-                        </div>
-                        <h2>${item.baslik}</h2>
-                        <p class="ozet-metin">${item.ozet}</p>
-                        <div class="anahtar-kelimeler">
-                            ${item.etiketler.map(e => `<span>#${e}</span>`).join(' ')}
-                        </div>
+                    <div class="hucre fiyat-hucre">
+                        <span class="etiket-kucuk">Fiyat Aralığı</span>
+                        <strong>${item.fiyat}</strong>
+                    </div>
+                    <div class="hucre yakit-hucre">
+                        <span class="etiket-kucuk">Yakıt</span>
+                        <span>${item.yakit}</span>
+                    </div>
+                    <div class="hucre arac-hucre">
+                        <span class="etiket-kucuk">Araç & Vites</span>
+                        <strong>${item.markaModel} (${item.yilAraligi}) • ${item.vites}</strong>
+                    </div>
+                    <div class="hucre link-hucre">
+                        <a href="${youtubeTamLink}" target="_blank" rel="noopener noreferrer" class="video-link-btn">
+                            Kesiti İzle (${item.dakikaMetni}) ↗
+                        </a>
                     </div>
                 `;
-                kartListesi.appendChild(kart);
+                satirListesi.appendChild(satir);
             });
         }
 
         function filtrele() {
             const aranan = aramaGirdisi.value.toLowerCase().trim();
             if (!aranan) {
-                kartlariCiz(videoVerileri);
+                satirlariCiz(videoVerileri);
                 return;
             }
             const kelimeler = aranan.split(' ');
             const filtrelenen = videoVerileri.filter(item => {
-                const havuz = `${item.baslik} ${item.butce} ${item.ozet} ${item.kanal} ${item.etiketler.join(' ')}`.toLowerCase();
+                const havuz = `${item.fiyat} ${item.yakit} ${item.markaModel} ${item.yilAraligi} ${item.vites} ${item.kanal || ''}`.toLowerCase();
                 return kelimeler.every(k => havuz.includes(k));
             });
-            kartlariCiz(filtrelenen);
-        }
-
-        function etiketAra(kelime) {
-            aramaGirdisi.value = kelime;
-            filtrele();
+            satirlariCiz(filtrelenen);
         }
 
         aramaGirdisi.addEventListener('input', filtrele);
-        kartlariCiz(videoVerileri);
+        satirlariCiz(videoVerileri);
     </script>
 </body>
 </html>
