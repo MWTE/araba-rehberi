@@ -77,7 +77,7 @@
                 const butonMetni = `Kesiti İzle (${item.dakikaMetni}) ▶`;
 
                 kapsayici.innerHTML = `
-                    <!-- 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu (Seçenek B) -->
+                    <!-- 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu -->
                     <div class="hikaye-bolumu">
                         <div class="hikaye-icerik">
                             <span class="hikaye-etiket">Kullanıcı Hikayesi</span>
@@ -90,42 +90,48 @@
                         </div>
                     </div>
 
-                    <!-- Gömülü Oynatıcı (Tıklanınca açılır) -->
+                    <!-- Gömülü Oynatıcı -->
                     <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
 
-                    <!-- 2. ORTA KATMAN: 7 Sütunlu Teknik ve Fiyat Şeridi -->
-                    <div class="veri-satiri">
-                        <div class="hucre model-hucre">
-                            <span class="etiket-kucuk">Marka / Model / Kasa</span>
-                            <strong>${item.markaModel}</strong>
-                        </div>
-                        <div class="hucre">
-                            <span class="etiket-kucuk">Yıl Aralığı</span>
-                            <span>${item.yilAraligi}</span>
-                        </div>
-                        <div class="hucre">
-                            <span class="etiket-kucuk">KM Aralığı</span>
-                            <span>${item.kmAraligi}</span>
-                        </div>
-                        <div class="hucre">
-                            <span class="etiket-kucuk">Yakıt</span>
-                            <span>${item.yakit}</span>
-                        </div>
-                        <div class="hucre">
-                            <span class="etiket-kucuk">Motor Gücü</span>
-                            <span>${item.motorGucu}</span>
-                        </div>
-                        <div class="hucre">
-                            <span class="etiket-kucuk">Şanzıman</span>
-                            <span>${item.sanziman}</span>
-                        </div>
-                        <div class="hucre fiyat-hucre">
-                            <span class="etiket-kucuk">Tavsiye Edilen Fiyat</span>
-                            <strong>${item.fiyat}</strong>
+                    <!-- 2. ORTA KATMAN: Sol Fotoğraf + Sağ Dar Kutucuklar -->
+                    <div class="orta-bolum">
+                        ${item.resimUrl ? `
+                        <div class="arac-foto-kutusu">
+                            <img src="${item.resimUrl}" alt="${item.markaModel}" loading="lazy">
+                        </div>` : ''}
+                        <div class="ozellik-kutucuk-grubu">
+                            <div class="mini-kutu model-kutu">
+                                <span class="kutu-etiket">Marka / Model / Kasa</span>
+                                <span class="kutu-deger">${item.markaModel}</span>
+                            </div>
+                            <div class="mini-kutu">
+                                <span class="kutu-etiket">Yıl</span>
+                                <span class="kutu-deger">${item.yilAraligi}</span>
+                            </div>
+                            <div class="mini-kutu">
+                                <span class="kutu-etiket">KM</span>
+                                <span class="kutu-deger">${item.kmAraligi}</span>
+                            </div>
+                            <div class="mini-kutu">
+                                <span class="kutu-etiket">Yakıt</span>
+                                <span class="kutu-deger">${item.yakit}</span>
+                            </div>
+                            <div class="mini-kutu">
+                                <span class="kutu-etiket">Güç</span>
+                                <span class="kutu-deger">${item.motorGucu}</span>
+                            </div>
+                            <div class="mini-kutu">
+                                <span class="kutu-etiket">Şanzıman</span>
+                                <span class="kutu-deger">${item.sanziman}</span>
+                            </div>
+                            <div class="mini-kutu fiyat-kutu">
+                                <span class="kutu-etiket">Tavsiye Edilen Fiyat</span>
+                                <span class="kutu-deger">${item.fiyat}</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- 3. ALT KATMAN: 2 Sütunlu (3 + 3 Maddeli) Detay Bilgiler -->
+                    <!-- 3. ALT KATMAN: Kutucuksuz 3 + 3 Detay Bilgiler -->
                     <div class="detay-bolumu">
                         <div class="detay-sutun">
                             <div class="detay-madde"><strong>Tutulan Donanım:</strong> ${item.tutulanDonanim}</div>
@@ -138,6 +144,14 @@
                             <div class="detay-madde"><strong>İkinci El Satış Hızı:</strong> ${item.satisHizi}</div>
                         </div>
                     </div>
+
+                    <!-- 4. EN ALT ŞERİT: Filtreli İlan Linki -->
+                    ${item.filtreliIlanLinki ? `
+                    <div class="ilan-seridi">
+                        <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
+                            Filtreli Sahibinden İlanlarını Gör (100-200 Bin KM • Ağır Hasarsız) ↗
+                        </a>
+                    </div>` : ''}
                 `;
                 satirListesi.appendChild(kapsayici);
             });
