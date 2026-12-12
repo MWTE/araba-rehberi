@@ -8,7 +8,7 @@ const videoVerileri = [
         yakit: "Dizel",
         motorGucu: "120 hb",
         sanziman: "Otomatik",
-        fiyat: "1.100.000 - 1.300.000 TL",
+        fiyat: "1.050.000 - 1.200.000 TL",
         tutulanDonanim: "Trend X",
         kasaTipi: "Sedan",
         yakitTuketimi: "5.0 - 6.5 lt / 100 km",
@@ -17,8 +17,8 @@ const videoVerileri = [
         satisHizi: "Çok Hızlı (Piyasa Aracı)",
         filtreliIlanLinki: "https://www.sahibinden.com/ford-focus-1.5-tdci-trend-x/otomatik?a4_min=100000&a5_max=2017&a116445=1263354&a4_max=200000#/",
         videoId: "AMNLl-ePg1M",
-        baslangicSaniye: 5581,
-        bitisSaniye: 5702,
+        baslangicSaniye: 5573,
+        bitisSaniye: 5644,
         dakikaMetni: "1:33:01 - 1:35:02"
     }
 ];
