@@ -24,6 +24,12 @@ html, body {
     gap: 12px;
 }
 
+.baslik-grubu {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
 .baslik-grubu h1 {
     font-size: 1.05rem;
     font-weight: 600;
@@ -31,8 +37,14 @@ html, body {
     white-space: nowrap;
 }
 
+.kayit-sayaci {
+    font-size: 0.78rem;
+    color: #707571;
+    white-space: nowrap;
+}
+
 .sag-arama input {
-    width: 250px;
+    width: 260px;
     padding: 7px 12px;
     font-size: 0.85rem;
     border: 1px solid #c8c8c0;
@@ -56,7 +68,7 @@ html, body {
 .satir-konteyner {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 10px;
 }
 
 /* Kart Kapsayıcısı */
@@ -65,48 +77,128 @@ html, body {
     border: 1px solid #dcdcd6;
     border-radius: 6px;
     overflow: hidden;
+    transition: border-color 0.15s ease;
 }
 
-/* 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu */
+.satir-kapsayici:hover,
+.satir-kapsayici.acik-kart {
+    border-color: #a3b1a8;
+}
+
+/* 1. ÜST KATMAN (Her Zaman Görünür Kompakt Şerit) */
 .hikaye-bolumu {
-    padding: 13px 18px;
+    padding: 12px 16px;
     background-color: #fcfcfa;
-    border-bottom: 1px solid #eeeeea;
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
     gap: 14px;
+    cursor: pointer;
+}
+
+.satir-kapsayici.acik-kart .hikaye-bolumu {
+    border-bottom: 1px solid #eeeeea;
 }
 
 .hikaye-icerik {
     flex: 1;
+    min-width: 0;
 }
 
 .hikaye-etiket {
     display: block;
-    font-size: 0.69rem;
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: #1b4332;
     font-weight: 600;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
 }
 
 .hikaye-metni {
-    font-size: 0.91rem;
+    font-size: 0.9rem;
     font-weight: 400;
     color: #1f2421;
 }
 
-.hikaye-aksiyon {
+.ozet-sag-grup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     flex-shrink: 0;
+}
+
+.ozet-arac-etiket {
+    background-color: #f4f4f1;
+    border: 1px solid #e0e0da;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 0.79rem;
+    font-weight: 600;
+    color: #1c1f1d;
+    white-space: nowrap;
+}
+
+.ozet-fiyat-etiket {
+    background-color: #edf4ef;
+    border: 1px solid #b7cfc0;
+    padding: 4px 9px;
+    border-radius: 4px;
+    font-size: 0.81rem;
+    font-weight: 700;
+    color: #1b4332;
+    white-space: nowrap;
+}
+
+.ac-kapat-btn {
+    background-color: #ffffff;
+    color: #1c1f1d;
+    border: 1px solid #c8c8c0;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.satir-kapsayici.acik-kart .ac-kapat-btn {
+    background-color: #1b4332;
+    color: #ffffff;
+    border-color: #1b4332;
+}
+
+/* Açılır Gövde (Varsayılan Kapalı) */
+.kart-detay-govde {
+    display: none;
+}
+
+.satir-kapsayici.acik-kart .kart-detay-govde {
+    display: block;
+}
+
+/* Kesit Butonu Barı */
+.kesit-aksiyon-bar {
+    padding: 8px 18px;
+    background-color: #f7f8f6;
+    border-bottom: 1px solid #eeeeea;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.kesit-bilgi-notu {
+    font-size: 0.76rem;
+    color: #5f6661;
 }
 
 .video-link-btn {
     background-color: #f0f2ef;
     color: #1b4332;
     border: 1px solid #cfd6ce;
-    padding: 6px 11px;
+    padding: 5px 11px;
     border-radius: 4px;
     font-size: 0.78rem;
     font-weight: 600;
@@ -281,6 +373,45 @@ html, body {
     color: #1b4332;
 }
 
+/* Sayfalama Barı */
+.sayfalama-alani {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.sayfa-btn {
+    background-color: #ffffff;
+    color: #1c1f1d;
+    border: 1px solid #dcdcd6;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.sayfa-btn:hover:not(:disabled) {
+    border-color: #1b4332;
+    color: #1b4332;
+}
+
+.sayfa-btn.aktif-sayfa {
+    background-color: #1b4332;
+    color: #ffffff;
+    border-color: #1b4332;
+    font-weight: 600;
+}
+
+.sayfa-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
 .bos-satir {
     background-color: #ffffff;
     border: 1px solid #dcdcd6;
@@ -292,6 +423,19 @@ html, body {
 }
 
 /* Mobil ve Dar Ekran Uyumu */
+@media (max-width: 820px) {
+    .hikaye-bolumu {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+    }
+    .ozet-sag-grup {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}
+
 @media (max-width: 640px) {
     .ust-bar {
         padding: 11px 14px;
@@ -300,9 +444,24 @@ html, body {
         width: 165px;
     }
     .hikaye-bolumu {
+        padding: 11px 14px;
+    }
+    .ozet-arac-etiket,
+    .ozet-fiyat-etiket {
+        font-size: 0.74rem;
+        padding: 3px 7px;
+    }
+    .ac-kapat-btn {
+        font-size: 0.74rem;
+        padding: 4px 8px;
+    }
+    .kesit-aksiyon-bar {
+        padding: 8px 14px;
         flex-direction: column;
-        gap: 8px;
-        padding: 12px 14px;
+        align-items: stretch;
+    }
+    .video-link-btn {
+        text-align: center;
     }
     .orta-bolum {
         flex-direction: column;
