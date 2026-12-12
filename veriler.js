@@ -1,6 +1,7 @@
 const videoVerileri = [
     {
         hikaye: "Ailemle kullanacağım; az yaksın, performansı iyi olsun, sorun çıkarmasın, sürüşü zevkli olsun, iyi bir malzeme kalitesi olsun ve piyasası hızlı olsun.",
+        resimUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZfJl18JemjzqIcmrQEJTxqt0YxFf4oiHGIjBrz1eldChrtyAmrzn7rIj&s=10",
         markaModel: "Ford Focus MK3.5 Trend X",
         yilAraligi: "2015-2018",
         kmAraligi: "100.000-200.000 km",
@@ -14,6 +15,7 @@ const videoVerileri = [
         sanzimanDetay: "6 İleri Çift Kavrama (PowerShift)",
         kontrolNoktasi: "Şanzıman kavrama & volan geçmişi",
         satisHizi: "Çok Hızlı (Piyasa Aracı)",
+        filtreliIlanLinki: "https://www.sahibinden.com/ford-focus-1.5-tdci-trend-x/otomatik?a4_min=100000&a5_max=2017&a116445=1263354&a4_max=200000#/",
         videoId: "AMNLl-ePg1M",
         baslangicSaniye: 5581,
         bitisSaniye: 5702,
