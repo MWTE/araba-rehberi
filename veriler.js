@@ -1,7 +1,8 @@
 const videoVerileri = [
     {
-        hikaye: "1.1 milyon TL bütçem var; ailemle kullanacağım, az yaksın, performansı iyi olsun, sorun çıkarmasın, sürüşü zevkli olsun ve piyasası hızlı olsun.",
+        hikaye: "1.1 milyon TL bütçem var; ailemle kullanacağım, az yaksın, performansı iyi olsun, sorun çıkarmasın, sürüşü zevkli olsun, iyi bir malzeme kalitesi olsun ve piyasası hızlı olsun.",
         kanal: "2CR - Serhat İnci",
+        etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Piyasa Aracı", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZfJl18JemjzqIcmrQEJTxqt0YxFf4oiHGIjBrz1eldChrtyAmrzn7rIj&s=10",
         markaModel: "Ford Focus MK3.5 Trend X",
         yilAraligi: "2015-2018",
