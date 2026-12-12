@@ -41,7 +41,7 @@
 
             if (acikMi) {
                 kart.classList.remove('acik-kart');
-                buton.textContent = 'Detay & Kesit ▾';
+                buton.textContent = 'İncele ▾';
                 const oynatici = document.getElementById(`oynatici-${gercekIndex}`);
                 const videoBtn = document.getElementById(`video-btn-${gercekIndex}`);
                 if (oynatici && oynatici.classList.contains('acik')) {
@@ -152,17 +152,20 @@
                 const kanalBilgisi = item.kanal ? `Kaynak Kanal: <strong>${item.kanal}</strong>` : 'Uzman Yorumu Zaman Damgalı Kesit:';
 
                 kapsayici.innerHTML = `
-                    <!-- 1. KOMPAKT ÖZET ŞERİT (Tıklanınca Açılır/Kapanır) -->
+                    <!-- 1. İNCELTİLMİŞ MİNYATÜR ÖNİZLEMELİ KAPALI ŞERİT -->
                     <div class="hikaye-bolumu" onclick="kartAcKapat(${gercekIndex})">
-                        <div class="hikaye-icerik">
-                            <span class="hikaye-etiket">Kullanıcı Hikayesi</span>
-                            <p class="hikaye-metni">“${item.hikaye}”</p>
+                        <div class="sol-ozet-grup">
+                            ${item.resimUrl ? `
+                            <div class="mini-onizleme-foto">
+                                <img src="${item.resimUrl}" alt="${item.markaModel}" loading="lazy">
+                            </div>` : ''}
+                            <p class="hikaye-metni">${item.hikaye}</p>
                         </div>
                         <div class="ozet-sag-grup">
                             <span class="ozet-arac-etiket">${item.markaModel}</span>
                             <span class="ozet-fiyat-etiket">${item.fiyat}</span>
                             <button type="button" id="ac-btn-${gercekIndex}" class="ac-kapat-btn">
-                                Detay & Kesit ▾
+                                İncele ▾
                             </button>
                         </div>
                     </div>
