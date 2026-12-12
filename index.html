@@ -14,7 +14,7 @@
             <span id="kayitSayaci" class="kayit-sayaci"></span>
         </div>
         <div class="sag-arama">
-            <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, donanım, bütçe ara...">
+            <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara...">
         </div>
     </header>
 
@@ -149,6 +149,7 @@
                 kapsayici.id = `kart-${gercekIndex}`;
 
                 const butonMetni = `Kesiti İzle (${item.dakikaMetni}) ▶`;
+                const kanalBilgisi = item.kanal ? `Kaynak Kanal: <strong>${item.kanal}</strong>` : 'Uzman Yorumu Zaman Damgalı Kesit:';
 
                 kapsayici.innerHTML = `
                     <!-- 1. KOMPAKT ÖZET ŞERİT (Tıklanınca Açılır/Kapanır) -->
@@ -168,9 +169,9 @@
 
                     <!-- AÇILIR DETAY GÖVDESİ -->
                     <div class="kart-detay-govde">
-                        <!-- Kesit Butonu Barı -->
+                        <!-- Kesit Butonu ve Kanal Bilgisi Barı -->
                         <div class="kesit-aksiyon-bar">
-                            <span class="kesit-bilgi-notu">İlgili uzman yorumu zaman damgalı kesit:</span>
+                            <span class="kesit-bilgi-notu">${kanalBilgisi}</span>
                             <button type="button" id="video-btn-${gercekIndex}" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
                                 ${butonMetni}
                             </button>
@@ -231,7 +232,7 @@
                             </div>
                         </div>
 
-                        <!-- 4. EN ALT ŞERİT: Filtreli İlan Linki -->
+                        <!-- 4. EN ALT ŞERİT: Yumuşak Altın/Kehribar Vurgulu İlan Linki -->
                         ${item.filtreliIlanLinki ? `
                         <div class="ilan-seridi">
                             <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
@@ -256,7 +257,7 @@
             }
             const kelimeler = aranan.split(' ');
             aktifListe = videoVerileri.filter(item => {
-                const havuz = `${item.hikaye} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi}`.toLowerCase();
+                const havuz = `${item.hikaye} ${item.kanal || ''} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi}`.toLowerCase();
                 return kelimeler.every(k => havuz.includes(k));
             });
             satirlariCiz(aktifListe);
