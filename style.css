@@ -8,16 +8,16 @@ html, body {
     max-width: 100%;
     overflow-x: hidden;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #f6f6f4;
-    color: #1c1f1d;
-    line-height: 1.42;
+    background-color: #f5f5f2;
+    color: #181b19;
+    line-height: 1.44;
 }
 
 /* Üst Bar */
 .ust-bar {
     background-color: #ffffff;
-    border-bottom: 1px solid #dcdcd6;
-    padding: 13px 20px;
+    border-bottom: 1px solid #d8d8d0;
+    padding: 14px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -31,73 +31,80 @@ html, body {
 }
 
 .baslik-grubu h1 {
-    font-size: 1.05rem;
-    font-weight: 600;
-    color: #141715;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: #121513;
+    letter-spacing: -0.01em;
     white-space: nowrap;
 }
 
 .kayit-sayaci {
     font-size: 0.78rem;
-    color: #707571;
+    color: #525854;
+    font-weight: 500;
     white-space: nowrap;
 }
 
 .sag-arama input {
-    width: 260px;
-    padding: 7px 12px;
+    width: 265px;
+    padding: 8px 12px;
     font-size: 0.85rem;
-    border: 1px solid #c8c8c0;
+    color: #181b19;
+    border: 1px solid #c4c4bc;
     border-radius: 5px;
     background-color: #fafaf8;
     outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .sag-arama input:focus {
-    border-color: #1b4332;
+    border-color: #163a2c;
     background-color: #ffffff;
 }
 
 /* Liste Alanı */
 .liste-alani {
     max-width: 1180px;
-    margin: 20px auto;
+    margin: 22px auto;
     padding: 0 14px;
 }
 
 .satir-konteyner {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 11px;
 }
 
 /* Kart Kapsayıcısı */
 .satir-kapsayici {
     background-color: #ffffff;
-    border: 1px solid #dcdcd6;
+    border: 1px solid #d8d8d0;
     border-radius: 6px;
     overflow: hidden;
-    transition: border-color 0.15s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .satir-kapsayici:hover,
 .satir-kapsayici.acik-kart {
-    border-color: #a3b1a8;
+    border-color: #96a89e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
 /* 1. ÜST KATMAN (Her Zaman Görünür Kompakt Şerit) */
 .hikaye-bolumu {
-    padding: 12px 16px;
-    background-color: #fcfcfa;
+    padding: 13px 18px;
+    background-color: #ffffff;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
+    gap: 16px;
     cursor: pointer;
 }
 
 .satir-kapsayici.acik-kart .hikaye-bolumu {
-    border-bottom: 1px solid #eeeeea;
+    background-color: #fbfbf9;
+    border-bottom: 1px solid #e6e6e0;
 }
 
 .hikaye-icerik {
@@ -109,64 +116,70 @@ html, body {
     display: block;
     font-size: 0.68rem;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: #1b4332;
-    font-weight: 600;
-    margin-bottom: 2px;
+    letter-spacing: 0.05em;
+    color: #163a2c;
+    font-weight: 700;
+    margin-bottom: 3px;
 }
 
 .hikaye-metni {
-    font-size: 0.9rem;
-    font-weight: 400;
-    color: #1f2421;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #181b19;
 }
 
 .ozet-sag-grup {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
 }
 
 .ozet-arac-etiket {
-    background-color: #f4f4f1;
-    border: 1px solid #e0e0da;
-    padding: 4px 9px;
+    background-color: #f3f3ef;
+    border: 1px solid #dcdcd4;
+    padding: 5px 10px;
     border-radius: 4px;
-    font-size: 0.79rem;
+    font-size: 0.8rem;
     font-weight: 600;
-    color: #1c1f1d;
+    color: #181b19;
     white-space: nowrap;
 }
 
 .ozet-fiyat-etiket {
-    background-color: #edf4ef;
-    border: 1px solid #b7cfc0;
-    padding: 4px 9px;
+    background-color: #eaf2ee;
+    border: 1px solid #aec9bc;
+    padding: 5px 10px;
     border-radius: 4px;
-    font-size: 0.81rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    color: #1b4332;
+    color: #163a2c;
     white-space: nowrap;
 }
 
 .ac-kapat-btn {
     background-color: #ffffff;
-    color: #1c1f1d;
-    border: 1px solid #c8c8c0;
-    padding: 5px 10px;
+    color: #181b19;
+    border: 1px solid #c4c4bc;
+    padding: 5px 11px;
     border-radius: 4px;
-    font-size: 0.77rem;
+    font-size: 0.78rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.ac-kapat-btn:hover {
+    border-color: #163a2c;
+    color: #163a2c;
 }
 
 .satir-kapsayici.acik-kart .ac-kapat-btn {
-    background-color: #1b4332;
+    background-color: #163a2c;
     color: #ffffff;
-    border-color: #1b4332;
+    border-color: #163a2c;
 }
 
 /* Açılır Gövde (Varsayılan Kapalı) */
@@ -178,11 +191,11 @@ html, body {
     display: block;
 }
 
-/* Kesit Butonu Barı */
+/* Kesit Butonu ve Kanal Bilgisi Barı */
 .kesit-aksiyon-bar {
-    padding: 8px 18px;
-    background-color: #f7f8f6;
-    border-bottom: 1px solid #eeeeea;
+    padding: 9px 18px;
+    background-color: #f4f6f4;
+    border-bottom: 1px solid #e6e6e0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -190,38 +203,44 @@ html, body {
 }
 
 .kesit-bilgi-notu {
-    font-size: 0.76rem;
-    color: #5f6661;
+    font-size: 0.81rem;
+    color: #3d423f;
+}
+
+.kesit-bilgi-notu strong {
+    color: #121513;
+    font-weight: 700;
 }
 
 .video-link-btn {
-    background-color: #f0f2ef;
-    color: #1b4332;
-    border: 1px solid #cfd6ce;
-    padding: 5px 11px;
+    background-color: #163a2c;
+    color: #ffffff;
+    border: 1px solid #163a2c;
+    padding: 6px 13px;
     border-radius: 4px;
-    font-size: 0.78rem;
+    font-size: 0.79rem;
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
     font-family: inherit;
+    transition: background-color 0.15s ease;
 }
 
 .video-link-btn:hover {
-    background-color: #e2e8e0;
+    background-color: #1f4f3c;
 }
 
 .video-link-btn.aktif-btn {
-    background-color: #2b302c;
+    background-color: #2c312e;
     color: #ffffff;
-    border-color: #2b302c;
+    border-color: #2c312e;
 }
 
 /* Gömülü Oynatıcı */
 .gomulu-oynatici-alani {
     display: none;
-    background-color: #141715;
-    border-bottom: 1px solid #dcdcd6;
+    background-color: #121513;
+    border-bottom: 1px solid #d8d8d0;
     padding: 14px;
 }
 
@@ -250,20 +269,21 @@ html, body {
 
 /* 2. ORTA KATMAN: Sol Fotoğraf + Sağ Dar Kutucuklar */
 .orta-bolum {
-    padding: 10px 18px;
-    border-bottom: 1px solid #eeeeea;
+    padding: 12px 18px;
+    border-bottom: 1px solid #e6e6e0;
     display: flex;
     align-items: center;
     gap: 14px;
+    background-color: #ffffff;
 }
 
 .arac-foto-kutusu {
-    width: 136px;
-    height: 88px;
+    width: 138px;
+    height: 90px;
     flex-shrink: 0;
     border-radius: 4px;
     overflow: hidden;
-    border: 1px solid #e0e0da;
+    border: 1px solid #d8d8d0;
     background-color: #f2f2ef;
 }
 
@@ -283,47 +303,48 @@ html, body {
 }
 
 .mini-kutu {
-    background-color: #f7f7f5;
-    border: 1px solid #dcdcd6;
+    background-color: #f7f7f4;
+    border: 1px solid #dadad2;
     border-radius: 4px;
-    padding: 4px 9px;
+    padding: 4px 10px;
     display: flex;
     flex-direction: column;
     justify-content: center;
 }
 
 .kutu-etiket {
-    font-size: 0.62rem;
-    color: #707571;
+    font-size: 0.64rem;
+    color: #525854;
+    font-weight: 500;
     line-height: 1.15;
 }
 
 .kutu-deger {
-    font-size: 0.81rem;
-    color: #1c1f1d;
-    font-weight: 500;
+    font-size: 0.82rem;
+    color: #181b19;
+    font-weight: 600;
     white-space: nowrap;
 }
 
 .model-kutu .kutu-deger {
-    font-weight: 600;
-    color: #141715;
+    font-weight: 700;
+    color: #121513;
 }
 
 .fiyat-kutu {
-    background-color: #edf4ef;
-    border-color: #b7cfc0;
+    background-color: #eaf2ee;
+    border-color: #aec9bc;
 }
 
 .fiyat-kutu .kutu-deger {
-    font-size: 0.9rem;
+    font-size: 0.91rem;
     font-weight: 700;
-    color: #1b4332;
+    color: #163a2c;
 }
 
 /* 3. ALT KATMAN: Kutucuksuz 2 Sütunlu (3 + 3 Maddeli) Detay Bilgiler */
 .detay-bolumu {
-    padding: 12px 18px;
+    padding: 14px 18px;
     background-color: #ffffff;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -337,20 +358,20 @@ html, body {
 }
 
 .detay-madde {
-    font-size: 0.83rem;
-    color: #3d423f;
+    font-size: 0.84rem;
+    color: #2d322f;
 }
 
 .detay-madde strong {
-    color: #1c1f1d;
-    font-weight: 600;
+    color: #121513;
+    font-weight: 700;
 }
 
-/* 4. EN ALT ŞERİT: Filtreli Sahibinden İlan Linki */
+/* 4. EN ALT ŞERİT: Yumuşak Altın/Kehribar Vurgulu Sahibinden İlan Butonu */
 .ilan-seridi {
-    padding: 9px 18px;
-    background-color: #fafaf8;
-    border-top: 1px solid #eeeeea;
+    padding: 11px 18px;
+    background-color: #fbfbf9;
+    border-top: 1px solid #e6e6e0;
     display: flex;
     justify-content: flex-end;
     align-items: center;
@@ -359,18 +380,20 @@ html, body {
 .ilan-link-btn {
     display: inline-block;
     text-decoration: none;
-    background-color: #ffffff;
-    color: #1c1f1d;
-    border: 1px solid #c8c8c0;
-    padding: 5px 12px;
-    border-radius: 4px;
-    font-size: 0.79rem;
-    font-weight: 600;
+    background-color: #f6e05e;
+    color: #181b19;
+    border: 1px solid #d6b928;
+    padding: 7px 15px;
+    border-radius: 5px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .ilan-link-btn:hover {
-    border-color: #1b4332;
-    color: #1b4332;
+    background-color: #edd33e;
+    border-color: #bfa217;
 }
 
 /* Sayfalama Barı */
@@ -385,26 +408,25 @@ html, body {
 
 .sayfa-btn {
     background-color: #ffffff;
-    color: #1c1f1d;
-    border: 1px solid #dcdcd6;
+    color: #181b19;
+    border: 1px solid #d8d8d0;
     padding: 6px 12px;
     border-radius: 4px;
     font-size: 0.82rem;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     font-family: inherit;
 }
 
 .sayfa-btn:hover:not(:disabled) {
-    border-color: #1b4332;
-    color: #1b4332;
+    border-color: #163a2c;
+    color: #163a2c;
 }
 
 .sayfa-btn.aktif-sayfa {
-    background-color: #1b4332;
+    background-color: #163a2c;
     color: #ffffff;
-    border-color: #1b4332;
-    font-weight: 600;
+    border-color: #163a2c;
 }
 
 .sayfa-btn:disabled {
@@ -414,11 +436,11 @@ html, body {
 
 .bos-satir {
     background-color: #ffffff;
-    border: 1px solid #dcdcd6;
+    border: 1px solid #d8d8d0;
     padding: 20px;
     text-align: center;
     font-size: 0.9rem;
-    color: #555b57;
+    color: #525854;
     border-radius: 5px;
 }
 
@@ -427,7 +449,7 @@ html, body {
     .hikaye-bolumu {
         flex-direction: column;
         align-items: stretch;
-        gap: 8px;
+        gap: 9px;
     }
     .ozet-sag-grup {
         justify-content: space-between;
@@ -438,25 +460,25 @@ html, body {
 
 @media (max-width: 640px) {
     .ust-bar {
-        padding: 11px 14px;
+        padding: 12px 14px;
     }
     .sag-arama input {
         width: 165px;
     }
     .hikaye-bolumu {
-        padding: 11px 14px;
+        padding: 12px 14px;
     }
     .ozet-arac-etiket,
     .ozet-fiyat-etiket {
         font-size: 0.74rem;
-        padding: 3px 7px;
+        padding: 4px 7px;
     }
     .ac-kapat-btn {
         font-size: 0.74rem;
         padding: 4px 8px;
     }
     .kesit-aksiyon-bar {
-        padding: 8px 14px;
+        padding: 9px 14px;
         flex-direction: column;
         align-items: stretch;
     }
@@ -466,7 +488,7 @@ html, body {
     .orta-bolum {
         flex-direction: column;
         align-items: flex-start;
-        padding: 10px 14px;
+        padding: 11px 14px;
         gap: 10px;
     }
     .arac-foto-kutusu {
@@ -477,10 +499,10 @@ html, body {
         padding: 4px 7px;
     }
     .kutu-deger {
-        font-size: 0.76rem;
+        font-size: 0.77rem;
     }
     .fiyat-kutu .kutu-deger {
-        font-size: 0.85rem;
+        font-size: 0.86rem;
     }
     .detay-bolumu {
         padding: 12px 14px;
@@ -488,14 +510,15 @@ html, body {
         gap: 10px 14px;
     }
     .detay-madde {
-        font-size: 0.77rem;
+        font-size: 0.78rem;
     }
     .ilan-seridi {
-        padding: 9px 14px;
+        padding: 10px 14px;
         justify-content: stretch;
     }
     .ilan-link-btn {
         width: 100%;
         text-align: center;
+        padding: 8px 12px;
     }
 }
