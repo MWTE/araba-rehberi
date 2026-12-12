@@ -11,6 +11,7 @@
     <header class="ust-bar">
         <div class="baslik-grubu">
             <h1>Araç Senaryo Rehberi</h1>
+            <span id="kayitSayaci" class="kayit-sayaci"></span>
         </div>
         <div class="sag-arama">
             <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, donanım, bütçe ara...">
@@ -19,12 +20,43 @@
 
     <main class="liste-alani">
         <div id="satirListesi" class="satir-konteyner"></div>
+        <div id="sayfalamaAlani" class="sayfalama-alani"></div>
     </main>
 
     <script src="veriler.js"></script>
     <script>
         const satirListesi = document.getElementById('satirListesi');
+        const sayfalamaAlani = document.getElementById('sayfalamaAlani');
         const aramaGirdisi = document.getElementById('aramaGirdisi');
+        const kayitSayaci = document.getElementById('kayitSayaci');
+
+        const SAYFA_BASINA_ARAC = 10;
+        let mevcutSayfa = 1;
+        let aktifListe = videoVerileri;
+
+        function kartAcKapat(gercekIndex) {
+            const kart = document.getElementById(`kart-${gercekIndex}`);
+            const buton = document.getElementById(`ac-btn-${gercekIndex}`);
+            const acikMi = kart.classList.contains('acik-kart');
+
+            if (acikMi) {
+                kart.classList.remove('acik-kart');
+                buton.textContent = 'Detay & Kesit ▾';
+                const oynatici = document.getElementById(`oynatici-${gercekIndex}`);
+                const videoBtn = document.getElementById(`video-btn-${gercekIndex}`);
+                if (oynatici && oynatici.classList.contains('acik')) {
+                    oynatici.classList.remove('acik');
+                    oynatici.innerHTML = '';
+                    if (videoBtn) {
+                        videoBtn.textContent = videoBtn.getAttribute('data-varsayilan-metin');
+                        videoBtn.classList.remove('aktif-btn');
+                    }
+                }
+            } else {
+                kart.classList.add('acik-kart');
+                buton.textContent = 'Kapat ▴';
+            }
+        }
 
         function oynaticiAcKapat(index, buton) {
             const mevcutKutu = document.getElementById(`oynatici-${index}`);
@@ -61,114 +93,173 @@
             buton.classList.add('aktif-btn');
         }
 
+        function sayfaDegistir(yeniSayfa) {
+            mevcutSayfa = yeniSayfa;
+            satirlariCiz(aktifListe);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function sayfalamaCiz(toplamKayit) {
+            sayfalamaAlani.innerHTML = '';
+            const toplamSayfa = Math.ceil(toplamKayit / SAYFA_BASINA_ARAC);
+
+            if (toplamSayfa <= 1) return;
+
+            const oncekiBtn = document.createElement('button');
+            oncekiBtn.className = 'sayfa-btn';
+            oncekiBtn.textContent = '‹ Önceki';
+            oncekiBtn.disabled = mevcutSayfa === 1;
+            oncekiBtn.onclick = () => sayfaDegistir(mevcutSayfa - 1);
+            sayfalamaAlani.appendChild(oncekiBtn);
+
+            for (let i = 1; i <= toplamSayfa; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'sayfa-btn' + (i === mevcutSayfa ? ' aktif-sayfa' : '');
+                btn.textContent = i;
+                btn.onclick = () => sayfaDegistir(i);
+                sayfalamaAlani.appendChild(btn);
+            }
+
+            const sonrakiBtn = document.createElement('button');
+            sonrakiBtn.className = 'sayfa-btn';
+            sonrakiBtn.textContent = 'Sonraki ›';
+            sonrakiBtn.disabled = mevcutSayfa === toplamSayfa;
+            sonrakiBtn.onclick = () => sayfaDegistir(mevcutSayfa + 1);
+            sayfalamaAlani.appendChild(sonrakiBtn);
+        }
+
         function satirlariCiz(liste) {
             satirListesi.innerHTML = '';
+            kayitSayaci.textContent = `(${liste.length} senaryo)`;
 
             if (liste.length === 0) {
                 satirListesi.innerHTML = '<div class="bos-satir">Aranan kritere uygun kayıt bulunamadı.</div>';
+                sayfalamaAlani.innerHTML = '';
                 return;
             }
 
-            liste.forEach((item) => {
+            const baslangic = (mevcutSayfa - 1) * SAYFA_BASINA_ARAC;
+            const bitis = baslangic + SAYFA_BASINA_ARAC;
+            const sayfaOgeleri = liste.slice(baslangic, bitis);
+
+            sayfaOgeleri.forEach((item) => {
                 const gercekIndex = videoVerileri.indexOf(item);
                 const kapsayici = document.createElement('div');
                 kapsayici.className = 'satir-kapsayici';
+                kapsayici.id = `kart-${gercekIndex}`;
 
                 const butonMetni = `Kesiti İzle (${item.dakikaMetni}) ▶`;
 
                 kapsayici.innerHTML = `
-                    <!-- 1. ÜST KATMAN: Hikaye + Sağ Üstte Oynat Butonu -->
-                    <div class="hikaye-bolumu">
+                    <!-- 1. KOMPAKT ÖZET ŞERİT (Tıklanınca Açılır/Kapanır) -->
+                    <div class="hikaye-bolumu" onclick="kartAcKapat(${gercekIndex})">
                         <div class="hikaye-icerik">
                             <span class="hikaye-etiket">Kullanıcı Hikayesi</span>
                             <p class="hikaye-metni">“${item.hikaye}”</p>
                         </div>
-                        <div class="hikaye-aksiyon">
-                            <button type="button" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
-                                ${butonMetni}
+                        <div class="ozet-sag-grup">
+                            <span class="ozet-arac-etiket">${item.markaModel}</span>
+                            <span class="ozet-fiyat-etiket">${item.fiyat}</span>
+                            <button type="button" id="ac-btn-${gercekIndex}" class="ac-kapat-btn">
+                                Detay & Kesit ▾
                             </button>
                         </div>
                     </div>
 
-                    <!-- Gömülü Oynatıcı -->
-                    <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
+                    <!-- AÇILIR DETAY GÖVDESİ -->
+                    <div class="kart-detay-govde">
+                        <!-- Kesit Butonu Barı -->
+                        <div class="kesit-aksiyon-bar">
+                            <span class="kesit-bilgi-notu">İlgili uzman yorumu zaman damgalı kesit:</span>
+                            <button type="button" id="video-btn-${gercekIndex}" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
+                                ${butonMetni}
+                            </button>
+                        </div>
 
-                    <!-- 2. ORTA KATMAN: Sol Fotoğraf + Sağ Dar Kutucuklar -->
-                    <div class="orta-bolum">
-                        ${item.resimUrl ? `
-                        <div class="arac-foto-kutusu">
-                            <img src="${item.resimUrl}" alt="${item.markaModel}" loading="lazy">
+                        <!-- Gömülü Oynatıcı -->
+                        <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
+
+                        <!-- 2. ORTA KATMAN: Sol Fotoğraf + Sağ Dar Kutucuklar -->
+                        <div class="orta-bolum">
+                            ${item.resimUrl ? `
+                            <div class="arac-foto-kutusu">
+                                <img src="${item.resimUrl}" alt="${item.markaModel}" loading="lazy">
+                            </div>` : ''}
+                            <div class="ozellik-kutucuk-grubu">
+                                <div class="mini-kutu model-kutu">
+                                    <span class="kutu-etiket">Marka / Model / Kasa</span>
+                                    <span class="kutu-deger">${item.markaModel}</span>
+                                </div>
+                                <div class="mini-kutu">
+                                    <span class="kutu-etiket">Yıl</span>
+                                    <span class="kutu-deger">${item.yilAraligi}</span>
+                                </div>
+                                <div class="mini-kutu">
+                                    <span class="kutu-etiket">KM</span>
+                                    <span class="kutu-deger">${item.kmAraligi}</span>
+                                </div>
+                                <div class="mini-kutu">
+                                    <span class="kutu-etiket">Yakıt</span>
+                                    <span class="kutu-deger">${item.yakit}</span>
+                                </div>
+                                <div class="mini-kutu">
+                                    <span class="kutu-etiket">Güç</span>
+                                    <span class="kutu-deger">${item.motorGucu}</span>
+                                </div>
+                                <div class="mini-kutu">
+                                    <span class="kutu-etiket">Şanzıman</span>
+                                    <span class="kutu-deger">${item.sanziman}</span>
+                                </div>
+                                <div class="mini-kutu fiyat-kutu">
+                                    <span class="kutu-etiket">Tavsiye Edilen Fiyat</span>
+                                    <span class="kutu-deger">${item.fiyat}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 3. ALT KATMAN: Kutucuksuz 3 + 3 Detay Bilgiler -->
+                        <div class="detay-bolumu">
+                            <div class="detay-sutun">
+                                <div class="detay-madde"><strong>Tutulan Donanım:</strong> ${item.tutulanDonanim}</div>
+                                <div class="detay-madde"><strong>Kasa Tipi:</strong> ${item.kasaTipi}</div>
+                                <div class="detay-madde"><strong>Ortalama Yakıt Tüketimi:</strong> ${item.yakitTuketimi}</div>
+                            </div>
+                            <div class="detay-sutun">
+                                <div class="detay-madde"><strong>Şanzıman Tipi & Karakteri:</strong> ${item.sanzimanDetay}</div>
+                                <div class="detay-madde"><strong>Kritik Kontrol Noktası:</strong> ${item.kontrolNoktasi}</div>
+                                <div class="detay-madde"><strong>İkinci El Satış Hızı:</strong> ${item.satisHizi}</div>
+                            </div>
+                        </div>
+
+                        <!-- 4. EN ALT ŞERİT: Filtreli İlan Linki -->
+                        ${item.filtreliIlanLinki ? `
+                        <div class="ilan-seridi">
+                            <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
+                                Filtreli Sahibinden İlanlarını Gör (100-200 Bin KM • Ağır Hasarsız) ↗
+                            </a>
                         </div>` : ''}
-                        <div class="ozellik-kutucuk-grubu">
-                            <div class="mini-kutu model-kutu">
-                                <span class="kutu-etiket">Marka / Model / Kasa</span>
-                                <span class="kutu-deger">${item.markaModel}</span>
-                            </div>
-                            <div class="mini-kutu">
-                                <span class="kutu-etiket">Yıl</span>
-                                <span class="kutu-deger">${item.yilAraligi}</span>
-                            </div>
-                            <div class="mini-kutu">
-                                <span class="kutu-etiket">KM</span>
-                                <span class="kutu-deger">${item.kmAraligi}</span>
-                            </div>
-                            <div class="mini-kutu">
-                                <span class="kutu-etiket">Yakıt</span>
-                                <span class="kutu-deger">${item.yakit}</span>
-                            </div>
-                            <div class="mini-kutu">
-                                <span class="kutu-etiket">Güç</span>
-                                <span class="kutu-deger">${item.motorGucu}</span>
-                            </div>
-                            <div class="mini-kutu">
-                                <span class="kutu-etiket">Şanzıman</span>
-                                <span class="kutu-deger">${item.sanziman}</span>
-                            </div>
-                            <div class="mini-kutu fiyat-kutu">
-                                <span class="kutu-etiket">Tavsiye Edilen Fiyat</span>
-                                <span class="kutu-deger">${item.fiyat}</span>
-                            </div>
-                        </div>
                     </div>
-
-                    <!-- 3. ALT KATMAN: Kutucuksuz 3 + 3 Detay Bilgiler -->
-                    <div class="detay-bolumu">
-                        <div class="detay-sutun">
-                            <div class="detay-madde"><strong>Tutulan Donanım:</strong> ${item.tutulanDonanim}</div>
-                            <div class="detay-madde"><strong>Kasa Tipi:</strong> ${item.kasaTipi}</div>
-                            <div class="detay-madde"><strong>Ortalama Yakıt Tüketimi:</strong> ${item.yakitTuketimi}</div>
-                        </div>
-                        <div class="detay-sutun">
-                            <div class="detay-madde"><strong>Şanzıman Tipi & Karakteri:</strong> ${item.sanzimanDetay}</div>
-                            <div class="detay-madde"><strong>Kritik Kontrol Noktası:</strong> ${item.kontrolNoktasi}</div>
-                            <div class="detay-madde"><strong>İkinci El Satış Hızı:</strong> ${item.satisHizi}</div>
-                        </div>
-                    </div>
-
-                    <!-- 4. EN ALT ŞERİT: Filtreli İlan Linki -->
-                    ${item.filtreliIlanLinki ? `
-                    <div class="ilan-seridi">
-                        <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
-                            Filtreli Sahibinden İlanlarını Gör (100-200 Bin KM • Ağır Hasarsız) ↗
-                        </a>
-                    </div>` : ''}
                 `;
                 satirListesi.appendChild(kapsayici);
             });
+
+            sayfalamaCiz(liste.length);
         }
 
         function filtrele() {
             const aranan = aramaGirdisi.value.toLowerCase().trim();
+            mevcutSayfa = 1;
             if (!aranan) {
-                satirlariCiz(videoVerileri);
+                aktifListe = videoVerileri;
+                satirlariCiz(aktifListe);
                 return;
             }
             const kelimeler = aranan.split(' ');
-            const filtrelenen = videoVerileri.filter(item => {
+            aktifListe = videoVerileri.filter(item => {
                 const havuz = `${item.hikaye} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi}`.toLowerCase();
                 return kelimeler.every(k => havuz.includes(k));
             });
-            satirlariCiz(filtrelenen);
+            satirlariCiz(aktifListe);
         }
 
         aramaGirdisi.addEventListener('input', filtrele);
