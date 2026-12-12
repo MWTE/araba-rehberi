@@ -45,6 +45,13 @@ html, body {
     white-space: nowrap;
 }
 
+.sag-kontrol-grubu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
 .sag-arama input {
     width: 265px;
     padding: 7px 12px;
@@ -60,6 +67,119 @@ html, body {
 .sag-arama input:focus {
     border-color: #163a2c;
     background-color: #ffffff;
+}
+
+/* Kompakt Filtre Açma/Kapama Butonu */
+.filtre-tetik-satiri {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filtre-ac-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #f7f7f4;
+    color: #181b19;
+    border: 1px solid #d2d2ca;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.filtre-ac-btn:hover {
+    border-color: #163a2c;
+    background-color: #ffffff;
+}
+
+.filtre-ac-btn.filtre-secili {
+    background-color: #eaf2ee;
+    color: #163a2c;
+    border-color: #96b8a7;
+}
+
+.filtre-sayac-rozet {
+    background-color: #163a2c;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+}
+
+.filtre-sifirla-link {
+    background: transparent;
+    border: none;
+    color: #b91c1c;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    padding: 2px 4px;
+}
+
+.filtre-sifirla-link:hover {
+    text-decoration: underline;
+}
+
+/* Açılır Filtre Paneli */
+.filtre-paneli {
+    display: none;
+    background-color: #fbfbfa;
+    border-bottom: 1px solid #d8d8d0;
+    padding: 11px 20px;
+}
+
+.filtre-paneli.acik {
+    display: block;
+}
+
+.filtre-panel-ic {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filtre-ipucu {
+    font-size: 0.74rem;
+    color: #525854;
+}
+
+.filtre-chip-listesi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.filtre-chip {
+    background-color: #ffffff;
+    color: #262b28;
+    border: 1px solid #d2d2ca;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.77rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.14s ease;
+}
+
+.filtre-chip:hover {
+    border-color: #163a2c;
+    color: #163a2c;
+}
+
+.filtre-chip.secili {
+    background-color: #163a2c;
+    color: #ffffff;
+    border-color: #163a2c;
 }
 
 /* Liste Alanı */
@@ -207,7 +327,7 @@ html, body {
     display: block;
 }
 
-/* YouTube Kanal Bilgisi ve Kesit Butonu Barı (Birbirine Yakın ve Bütünleşik) */
+/* YouTube Kanal Bilgisi ve Kesit Butonu Barı */
 .kesit-aksiyon-bar {
     padding: 10px 18px;
     background-color: #fbfbfa;
@@ -268,7 +388,7 @@ html, body {
     cursor: pointer;
     font-family: inherit;
     box-shadow: 0 2px 5px rgba(255, 0, 0, 0.22);
-    transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .video-link-btn:hover {
@@ -517,10 +637,39 @@ html, body {
 
 @media (max-width: 640px) {
     .ust-bar {
-        padding: 11px 14px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 12px 14px;
+        gap: 9px;
+    }
+    .baslik-grubu {
+        justify-content: center;
+    }
+    .sag-kontrol-grubu {
+        align-items: center;
+        width: 100%;
+    }
+    .sag-arama {
+        display: flex;
+        justify-content: center;
+        width: 100%;
     }
     .sag-arama input {
-        width: 165px;
+        width: 265px;
+        max-width: 100%;
+    }
+    .filtre-tetik-satiri {
+        justify-content: center;
+    }
+    .filtre-paneli {
+        padding: 10px 14px;
+    }
+    .filtre-ipucu {
+        text-align: center;
+    }
+    .filtre-chip-listesi {
+        justify-content: center;
     }
     .hikaye-bolumu {
         padding: 9px 12px;
