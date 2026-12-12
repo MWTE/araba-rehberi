@@ -13,10 +13,29 @@
             <h1>Araç Senaryo Rehberi</h1>
             <span id="kayitSayaci" class="kayit-sayaci"></span>
         </div>
-        <div class="sag-arama">
-            <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara...">
+        <div class="sag-kontrol-grubu">
+            <div class="sag-arama">
+                <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara...">
+            </div>
+            <div class="filtre-tetik-satiri">
+                <button type="button" id="filtreAcBtn" class="filtre-ac-btn" onclick="filtrePaneliAcKapat()">
+                    <span>Filtrele</span>
+                    <span id="filtreSayacRozet" class="filtre-sayac-rozet" style="display:none;">0</span>
+                    <span id="filtreOk">▾</span>
+                </button>
+                <button type="button" id="filtreSifirlaBtn" class="filtre-sifirla-link" style="display:none;" onclick="filtreleriTemizle()">
+                    Temizle
+                </button>
+            </div>
         </div>
     </header>
+
+    <section id="filtrePaneli" class="filtre-paneli">
+        <div class="filtre-panel-ic">
+            <span class="filtre-ipucu">Birden fazla özellik seçebilirsiniz (seçilenlerin tümünü karşılayan araçlar listelenir):</span>
+            <div id="filtreChipListesi" class="filtre-chip-listesi"></div>
+        </div>
+    </section>
 
     <main class="liste-alani">
         <div id="satirListesi" class="satir-konteyner"></div>
@@ -29,12 +48,87 @@
         const sayfalamaAlani = document.getElementById('sayfalamaAlani');
         const aramaGirdisi = document.getElementById('aramaGirdisi');
         const kayitSayaci = document.getElementById('kayitSayaci');
+        const filtrePaneli = document.getElementById('filtrePaneli');
+        const filtreAcBtn = document.getElementById('filtreAcBtn');
+        const filtreSayacRozet = document.getElementById('filtreSayacRozet');
+        const filtreSifirlaBtn = document.getElementById('filtreSifirlaBtn');
+        const filtreOk = document.getElementById('filtreOk');
+        const filtreChipListesi = document.getElementById('filtreChipListesi');
+
+        const FILTRE_SECENEKLERI = [
+            "Öğrenci",
+            "Sorunsuz",
+            "Aile",
+            "Otomatik",
+            "Manuel",
+            "Az Yakan",
+            "Piyasa Aracı",
+            "Şehir İçi",
+            "Uzun Yol",
+            "Parçası Ucuz"
+        ];
 
         const SAYFA_BASINA_ARAC = 10;
         let mevcutSayfa = 1;
         let aktifListe = videoVerileri;
+        let seciliEtiketler = [];
 
         const YT_IKON_SVG = `<svg class="yt-btn-ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
+
+        function filtrePaneliAcKapat() {
+            const acikMi = filtrePaneli.classList.contains('acik');
+            if (acikMi) {
+                filtrePaneli.classList.remove('acik');
+                filtreOk.textContent = '▾';
+            } else {
+                filtrePaneli.classList.add('acik');
+                filtreOk.textContent = '▴';
+            }
+        }
+
+        function filtreChipOlustur() {
+            filtreChipListesi.innerHTML = '';
+            FILTRE_SECENEKLERI.forEach(etiket => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'filtre-chip' + (seciliEtiketler.includes(etiket) ? ' secili' : '');
+                btn.textContent = etiket;
+                btn.onclick = () => etiketSecBirak(etiket);
+                filtreChipListesi.appendChild(btn);
+            });
+        }
+
+        function etiketSecBirak(etiket) {
+            if (seciliEtiketler.includes(etiket)) {
+                seciliEtiketler = seciliEtiketler.filter(e => e !== etiket);
+            } else {
+                seciliEtiketler.push(etiket);
+            }
+            filtreDurumunuGuncelle();
+            filtreChipOlustur();
+            filtrele();
+        }
+
+        function filtreleriTemizle() {
+            seciliEtiketler = [];
+            filtreDurumunuGuncelle();
+            filtreChipOlustur();
+            filtrele();
+        }
+
+        function filtreDurumunuGuncelle() {
+            const adet = seciliEtiketler.length;
+            if (adet > 0) {
+                filtreAcBtn.classList.add('filtre-secili');
+                filtreSayacRozet.style.display = 'inline-block';
+                filtreSayacRozet.textContent = adet;
+                filtreSifirlaBtn.style.display = 'inline-block';
+            } else {
+                filtreAcBtn.classList.remove('filtre-secili');
+                filtreSayacRozet.style.display = 'none';
+                filtreSifirlaBtn.style.display = 'none';
+            }
+        }
 
         function kartAcKapat(gercekIndex) {
             const kart = document.getElementById(`kart-${gercekIndex}`);
@@ -135,7 +229,7 @@
             kayitSayaci.textContent = `(${liste.length} senaryo)`;
 
             if (liste.length === 0) {
-                satirListesi.innerHTML = '<div class="bos-satir">Aranan kritere uygun kayıt bulunamadı.</div>';
+                satirListesi.innerHTML = '<div class="bos-satir">Seçilen filtrelere ve arama kriterine uygun kayıt bulunamadı.</div>';
                 sayfalamaAlani.innerHTML = '';
                 return;
             }
@@ -259,20 +353,34 @@
         function filtrele() {
             const aranan = aramaGirdisi.value.toLowerCase().trim();
             mevcutSayfa = 1;
-            if (!aranan) {
-                aktifListe = videoVerileri;
-                satirlariCiz(aktifListe);
-                return;
-            }
-            const kelimeler = aranan.split(' ');
+
             aktifListe = videoVerileri.filter(item => {
-                const havuz = `${item.hikaye} ${item.kanal || ''} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi}`.toLowerCase();
+                const ozelEtiketler = (item.etiketler || []).map(e => e.toLowerCase());
+                const havuz = `${item.hikaye} ${item.kanal || ''} ${ozelEtiketler.join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`.toLowerCase();
+
+                const etiketUyumu = seciliEtiketler.every(secili => {
+                    const arananEtiket = secili.toLowerCase();
+                    if (arananEtiket === "az yakan") {
+                        return ozelEtiketler.includes("az yakan") || havuz.includes("az yak");
+                    }
+                    if (arananEtiket === "sorunsuz") {
+                        return ozelEtiketler.includes("sorunsuz") || havuz.includes("sorunsuz") || havuz.includes("sorun çıkarma");
+                    }
+                    return ozelEtiketler.includes(arananEtiket) || havuz.includes(arananEtiket);
+                });
+
+                if (!etiketUyumu) return false;
+
+                if (!aranan) return true;
+                const kelimeler = aranan.split(' ');
                 return kelimeler.every(k => havuz.includes(k));
             });
+
             satirlariCiz(aktifListe);
         }
 
         aramaGirdisi.addEventListener('input', filtrele);
+        filtreChipOlustur();
         satirlariCiz(videoVerileri);
     </script>
 </body>
