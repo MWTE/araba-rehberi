@@ -1,16 +1,17 @@
 const videoVerileri = [
     {
-        hikaye: "Öğrenciyim, okulla yurt arasında kullanmak için maksimum 750 bin TL bütçem var; gösterişli, az yakan ve her yerde karşımıza çıkmayan bir araç arıyorum.",
+            {
+        hikaye: "Öğrenciyim, okulla yurt arasında kullanmak için maksimum 750-800 bin TL bütçem var; gösterişli, az yakan ve her yerde karşımıza çıkmayan bir araç arıyorum.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Öğrenci", "Manuel", "Az Yakan", "Şehir İçi", "Genç İşi"],
-        resimUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7w6t5u4v3w2x1y0z9A8B7C6D5E4F3G2H1I&s",
+        resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alfa-Romeo_MiTO_%28Schaffhausen%2C_2021%29_%28cropped%29.jpg",
         markaModel: "Alfa Romeo MiTo (Tüm Motor Seçenekleri)",
         yilAraligi: "2009-2013",
         kmAraligi: "150.000-200.000 km",
         yakit: "Benzin, Dizel",
         motorGucu: "78 - 170 hb (1.4 Atmosferik / 1.4 T-Jet & MultiAir / 1.3 & 1.6 JTD)",
         sanziman: "Manuel",
-        fiyat: "550.000 - 750.000 TL",
+        fiyat: "700.000 - 800.000 TL",
         tutulanDonanim: "Distinctive / Progression Plus",
         kasaTipi: "Hatchback",
         yakitTuketimi: "4.5 - 5.5 lt Dizel / 6.5 - 8.0 lt Benzin (100 km)",
