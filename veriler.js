@@ -1,6 +1,5 @@
 const videoVerileri = [
     {
-            {
         hikaye: "Öğrenciyim, okulla yurt arasında kullanmak için maksimum 750-800 bin TL bütçem var; gösterişli, az yakan ve her yerde karşımıza çıkmayan bir araç arıyorum.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Öğrenci", "Manuel", "Az Yakan", "Şehir İçi", "Genç İşi"],
