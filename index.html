@@ -15,7 +15,7 @@
         </div>
         <div class="sag-kontrol-grubu">
             <div class="sag-arama">
-                <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara...">
+                <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara..." autocomplete="off">
             </div>
             <div class="filtre-tetik-satiri">
                 <button type="button" id="filtreAcBtn" class="filtre-ac-btn" onclick="filtrePaneliAcKapat()">
@@ -76,6 +76,27 @@
 
         const YT_IKON_SVG = `<svg class="yt-btn-ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
 
+        // Türkçe ve aksanlı karakterleri (İ/I, Ş/Š, Ë/E, Ç, Ğ, Ö, Ü) hem Türkçe hem sade ASCII biçimiyle aramaya hazırlar
+        function metinNormalize(metin) {
+            if (!metin) return '';
+            const trKucuk = String(metin)
+                .replace(/İ/g, 'i')
+                .replace(/I/g, 'ı')
+                .toLowerCase();
+            const sade = trKucuk
+                .replace(/ı/g, 'i')
+                .replace(/ş/g, 's')
+                .replace(/š/g, 's')
+                .replace(/ğ/g, 'g')
+                .replace(/ü/g, 'u')
+                .replace(/ö/g, 'o')
+                .replace(/ç/g, 'c')
+                .replace(/ë/g, 'e')
+                .replace(/é/g, 'e')
+                .replace(/â/g, 'a');
+            return `${trKucuk} ${sade}`;
+        }
+
         function filtrePaneliAcKapat() {
             const acikMi = filtrePaneli.classList.contains('acik');
             if (acikMi) {
@@ -112,6 +133,7 @@
 
         function filtreleriTemizle() {
             seciliEtiketler = [];
+            aramaGirdisi.value = '';
             filtreDurumunuGuncelle();
             filtreChipOlustur();
             filtrele();
@@ -340,7 +362,7 @@
                         ${item.filtreliIlanLinki ? `
                         <div class="ilan-seridi">
                             <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
-                                Filtreli Sahibinden İlanlarını Gör (100-200 Bin KM • Ağır Hasarsız) ↗
+                                Filtreli Sahibinden İlanlarını Gör (${item.kmAraligi} • Ağır Hasarsız) ↗
                             </a>
                         </div>` : ''}
                     </div>
@@ -352,35 +374,43 @@
         }
 
         function filtrele() {
-            const aranan = aramaGirdisi.value.toLowerCase().trim();
+            const hamArama = aramaGirdisi.value.trim();
             mevcutSayfa = 1;
 
             aktifListe = videoVerileri.filter(item => {
-                const ozelEtiketler = (item.etiketler || []).map(e => e.toLowerCase());
-                const havuz = `${item.hikaye} ${item.kanal || ''} ${ozelEtiketler.join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.fiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`.toLowerCase();
+                const ozelEtiketler = (item.etiketler || []).map(e => metinNormalize(e));
+                const noktasizFiyat = (item.fiyat || '').replace(/\./g, '');
+                const virgulsuzFiyat = (item.fiyat || '').replace(/\./g, ',');
+
+                const hamHavuz = `${item.hikaye} ${item.kanal || ''} ${(item.etiketler || []).join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.sanzimanDetay || ''} ${item.fiyat} ${noktasizFiyat} ${virgulsuzFiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`;
+                const havuz = metinNormalize(hamHavuz);
 
                 const etiketUyumu = seciliEtiketler.every(secili => {
-                    const arananEtiket = secili.toLowerCase();
-                    if (arananEtiket === "az yakan") {
-                        return ozelEtiketler.includes("az yakan") || havuz.includes("az yak");
+                    const arananEtiket = metinNormalize(secili).split(' ')[0];
+                    if (arananEtiket === "az") {
+                        return ozelEtiketler.some(e => e.includes("az yakan")) || havuz.includes("az yak");
                     }
                     if (arananEtiket === "sorunsuz") {
-                        return ozelEtiketler.includes("sorunsuz") || havuz.includes("sorunsuz") || havuz.includes("sorun çıkarma");
+                        return ozelEtiketler.some(e => e.includes("sorunsuz")) || havuz.includes("sorunsuz") || havuz.includes("sorun cikarma");
                     }
-                    return ozelEtiketler.includes(arananEtiket) || havuz.includes(arananEtiket);
+                    return ozelEtiketler.some(e => e.includes(arananEtiket)) || havuz.includes(arananEtiket);
                 });
 
                 if (!etiketUyumu) return false;
 
-                if (!aranan) return true;
-                const kelimeler = aranan.split(' ');
-                return kelimeler.every(k => havuz.includes(k));
+                if (!hamArama) return true;
+                const kelimeler = hamArama.split(/\s+/);
+                return kelimeler.every(k => {
+                    const normKelime = metinNormalize(k).split(' ').pop();
+                    return havuz.includes(normKelime);
+                });
             });
 
             satirlariCiz(aktifListe);
         }
 
         aramaGirdisi.addEventListener('input', filtrele);
+        aramaGirdisi.addEventListener('keyup', filtrele);
         filtreChipOlustur();
         satirlariCiz(videoVerileri);
     </script>
