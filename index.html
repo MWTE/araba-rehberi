@@ -193,7 +193,7 @@
             if (acikMi) return;
 
             const item = videoVerileri[index];
-            const bitisParametresi = item.bitisSaniye ? `&end=${item.bitisSaniye}` : '';
+            const bitisParametresi = item.bitisSaniye ? `&end=${Number(item.bitisSaniye) + 10}` : '';
             const embedUrl = `https://www.youtube.com/embed/${item.videoId}?start=${item.baslangicSaniye}${bitisParametresi}&autoplay=1&rel=0`;
 
             mevcutKutu.innerHTML = `
