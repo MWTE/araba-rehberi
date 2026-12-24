@@ -1,6 +1,7 @@
 const videoVerileri = [
-              {
+    {
         hikaye: "1.75 milyon TL bütçem var; hem şehir içi trafiğinde tam otomatik şanzımanıyla yormayacak hem de malzeme kalitesi, donanımı ve tasarımıyla kendini özel hissettirecek bir otomobil arıyorum.",
+        gercekSoru: "1.750 param var, dolu modeller olduklarını düşündüğüm için DS 4, Tonale ve Insignia arasında kaldım; hangisini önerirsiniz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Az Yakan", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/1/11/DS_4_E-Tense_%282021%29_Auto_Zuerich_2021_IMG_0542.jpg",
@@ -25,6 +26,7 @@ const videoVerileri = [
     },
     {
         hikaye: "Maksimum 3.2 - 3.3 milyon TL bütçem var; genç işi, düşük kilometreli, arkadan itişli, yalıtımı ve şanzımanı üst düzey sportif bir premium sedan arıyorum.",
+        gercekSoru: "3 milyona 2023 model CLA 200 AMG almayı düşünüyorum, ne düşünürsün abi? Genç işi, düşük yaş, düşük kilometre güzel bir araba arıyorum; bütçe 3 milyonu geçmeyecek.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Genç İşi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e4/2019_BMW_318d_SE_Automatic_2.0_Front.jpg",
@@ -49,6 +51,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.6 milyon TL bütçem var; kalabalık ailem için 7 kişilik geniş iç hacimli, tam otomatik şanzımanlı, ağır hasar riskine girmeden alabileceğim dizel bir SUV arıyorum.",
+        gercekSoru: "Serviste ön üç parçası değişmiş ağır hasar kayıtlı 2023 Kia Sportage mı, yoksa ağır hasarsız Peugeot 5008 1.5 Allure mu? Ortalama aynı rakam (~1.6 milyon TL).",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Otomatik", "Az Yakan", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/1/14/2018_Peugeot_5008_Allure_Automatic_1.2_Front.jpg",
@@ -73,6 +76,7 @@ const videoVerileri = [
     },
     {
         hikaye: "3 - 3.5 milyon TL bütçem var; büyük bagaj şartım yok ama uzun yolda menzili yüksek, 800V mimarisiyle çok hızlı şarj olan konforlu elektrikli bir sedan arıyorum.",
+        gercekSoru: "4 milyon TL bütçeyle elektrikli araba ne almalıyım?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Otomatik", "Az Yakan", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Hyundai_Ioniq_6_1X7A7258.jpg",
@@ -97,6 +101,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.3 - 2.4 milyon TL bütçem var; standart aile SUV'ları yerine genç ve sportif tasarımlı, ıslak kavramalı sorunsuz şanzımanlı ve yol tutuşu güçlü otomatik bir crossover arıyorum.",
+        gercekSoru: "2.3 - 2.4 milyon TL civarı bütçemiz var, SUV düşünüyoruz; Chery Tiggo 7 ve Vision paket Kia Sportage arasında kaldık, ne önerirsiniz veya önerebileceğiniz başka araçlar hangileridir?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e8/Cupra_Formentor_Facelift_IMG_0666.jpg",
@@ -121,6 +126,7 @@ const videoVerileri = [
     },
     {
         hikaye: "23 yaşındayım, 800 bin TL bütçem var; C segmenti gibi oturaklı, yalıtımı ve yol tutuşu iyi, performansı tatmin edici ilk arabamı arıyorum.",
+        gercekSoru: "Yaş 23, ilk araba 800 bin TL civarı Astra J 1.6 dizel manuel hatchback olur mu? Kenarda kaç bin TL olmalı? Trigeri değişmiş olanı bulmaya çalışacağım.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Manuel", "Genç İşi", "Az Yakan", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/0/08/Opel_Astra_Design_Edition_%28J%29_%E2%80%93_Frontansicht_%281%29%2C_14._August_2011%2C_Heiligenhaus.jpg",
@@ -145,6 +151,7 @@ const videoVerileri = [
     },
     {
         hikaye: "24 yaşındayım, 1.1 milyon TL bütçem var; hem şehir içi hem uzun yolda keyifli, yüzü modern duran, düşük kilometreli otomatik bir hatchback arıyorum.",
+        gercekSoru: "İyi yayınlar, 24 yaşındayım; Ankara'da şehir içi, arada uzun yol yapacağım, 1 sene sonra satacağım maksimum 1.100'e yüzü düzgün otomatik hatchback ne önerirsiniz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Genç İşi", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/7/76/2011_Alfa_Romeo_Giulietta_Veloce_JTDm-2_2.0_Front.jpg",
@@ -169,6 +176,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.5 - 2.8 milyon TL bütçem var; 4 kişilik ailem için konforu ve donanımı üst düzey, performansı üzmeyen ve uzun yolda güven veren otomatik bir büyük SUV arıyorum.",
+        gercekSoru: "2.5 milyon civarı konforlu, performans üzmeyen 4 kişilik 0-5 yaş aralığında SUV bakıyorum. Sportage, HR-V, Kodiaq düşünüyorum; hangisini önerirsiniz? Bütçeyi 300.000 artırabilirim.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Otomatik", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/8/84/2024_Kia_Sorento_X-Line_SX_Prestige_%28facelift%29%2C_front_12.20.24.jpg",
@@ -193,6 +201,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.1 milyon TL bütçem var; malzeme kalitesi ve güvenliği yüksek, konforlu ve turbo motoruyla yokuşlarda üzmeyecek otomatik bir hatchback arıyorum.",
+        gercekSoru: "1.1 milyon bütçem var, boya değişen önemsiz, önceliğim otomatik olması; Mazda 3, Mini Countryman ve Volvo V40 Cross Country arasında kaldım, hangisini önerirsiniz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e0/Volvo_V40_Cross_Country_D4_Summum_%E2%80%93_Frontansicht%2C_11._Februar_2013%2C_D%C3%BCsseldorf.jpg",
@@ -217,6 +226,7 @@ const videoVerileri = [
     },
     {
         hikaye: "750 - 850 bin TL bütçem var; günlük yoğun kullanacağım, yakıtı düşük, parçası ve ustası her yerde bulunan otomatik bir aile sedanı arıyorum.",
+        gercekSoru: "İyi yayınlar, Maraşlı esnafım; günlük 50 km ortalama yapıyorum, SUV/HB/Sedan fark etmez, az yakıtlı, fazla sanayiye sokmayan otomatik 750.000 TL'ye 4-5 ay binip satabileceğim bir araba önerir misiniz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Otomatik", "Az Yakan", "Piyasa Aracı", "Şehir İçi", "Uzun Yol", "Parçası Ucuz"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Renault_Fluence_front_20100918.jpg",
@@ -241,6 +251,7 @@ const videoVerileri = [
     },
     {
         hikaye: "800 bin TL bütçem var; hem ailemle kullanabileceğim geniş hacimli hem de altyapısı ve şanzımanı sağlam, gerçek arazi kabiliyetli otomatik bir büyük SUV arıyorum.",
+        gercekSoru: "800.000 bütçe var; otomatik 2008 model 2.2 CRDi Santa Fe ile 2012 2.0 motor Rexton arasında kararsızım, ikisi de 220.000 km civarı; siz ikisini de incelediniz, hangisi?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/3/32/2016_SsangYong_Rexton_ELX_Automatic_2.2.jpg",
@@ -265,6 +276,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.7 - 1.8 milyon TL bütçem var; 1.5 milyon TL'ye aldığım C-sedan yerine eşimin de rahat kullanabileceği, donanımlı, tam otomatik ve fiyat/performans oranı yüksek bir C-SUV'a geçmek istiyorum.",
+        gercekSoru: "2023 model 56 bin km'de 1.3 Megane Icon var; 1.500'e satıp hanım için 1.750 - 1.800 bandında 2023 Grandland 1.2 Ultimate almak mantıklı mı?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e1/Opel_Grandland_B_IAA_2025_DSC_2116.jpg",
@@ -289,6 +301,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.2 - 2.35 milyon TL bütçem var; boş paketli klasik C-SUV'lar yerine adaptif hız sabitleyicili, büyük ekranlı, yalıtımı iyi ve modern tasarımlı otomatik bir aile SUV'u arıyorum.",
+        gercekSoru: "Merhaba, iyi yayınlar; 2.180'e Golf Life mı, 2.200'e Tucson Comfort mu, 2.400'e Tucson Prime mı alınır sence kral? Tucson heybetli güzel geldi ama Golf de Golf'tür diye düşünüyorum.",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/1/12/Renault_Austral_1X7A6753.jpg",
@@ -313,6 +326,7 @@ const videoVerileri = [
     },
     {
         hikaye: "3.5 milyon TL bütçem var; masajlı koltuklu, geniş makam konforunda, uzun yolda menzil kaygısı yaşatmayan ve yüksek dolulukta bile hızlı şarj olabilen elektrikli bir sedan arıyorum.",
+        gercekSoru: "3.5 - 4.5 milyon bütçem var; G20, C200, Superb arasındayım. Bunlar dışında da olur, ikinci el olur, sıfır olur, elektrikli de olur; ne önerirsiniz?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Az Yakan", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/8/86/Volkswagen_ID.7_DSC_7879_%28cropped%29.jpg",
@@ -334,9 +348,10 @@ const videoVerileri = [
         baslangicSaniye: 665,
         bitisSaniye: 738,
         dakikaMetni: "0:11:05 - 0:12:18"
-    }, 
+    },
     {
         hikaye: "27 yaşındayım, ilk arabam olacak; 1.8 milyon TL bütçem var, hem içeriden hem dışarıdan gerçek premium hissettiren, performansı tatmin edici ve cüzdanı çok yakmayacak otomatik bir otomobil arıyorum.",
+        gercekSoru: "27 yaşındayım, ilk arabam olacak; 1.8 milyon TL bütçeyle 2021 Honda Civic, 2020 Audi A3 35 TFSI, Peugeot 508 ve BMW 320d arasında kaldım; hangisini önerirsiniz?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Otomatik", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/1/16/2018_Audi_A3_Sport_TDi_Saloon_1.5_Rear.jpg",
@@ -361,6 +376,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.4 - 1.5 milyon TL bütçem var; sıfıra yakın düşük kilometreli, sorunsuz, şanzıman derdi olmayan ve günlük her işimi görecek otomatik bir aile sedanı arıyorum.",
+        gercekSoru: "1.4 - 1.5 milyon TL bandında 2023 Ford Focus, 2024 Honda City 1.5 i-VTEC ve Hyundai Bayon arasında kaldım; sorunsuz, otomatik aile arabası olarak hangisi mantıklı?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/d/d9/2022_Honda_City_1.5_GN2_%2820220317%29_01.jpg",
@@ -385,6 +401,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.8 - 1.9 milyon TL bütçem var; kış şartlarında ve hafif arazide yolda bırakmayacak gerçek 4x4 kilit sistemine sahip, modern ve kronik arızası olmayan otomatik bir SUV arıyorum.",
+        gercekSoru: "Abi babamın Tiggo 8'i var, satıp 4 çeker bir araba bakıyoruz; 1.800 - 1.900 bandında 4x4 Honda CR-V düşünüyoruz, sorunsuz ne önerirsiniz?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/4/4e/Suzuki_SX4_%283rd_generation%29_1X7A7276.jpg",
@@ -409,6 +426,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.1 milyon TL bütçem var; kuru çift kavrama şanzıman riskine girmeden tam otomatik vitesli, güncel kasalı ve satarken üzmeyecek sorunsuz bir şehir içi otomobili arıyorum.",
+        gercekSoru: "1 milyon nakitim var; 2010 model araçtan güncel, sorunsuz ve hızlı satılan otomatik bir arabaya geçmek istiyorum; 1.1 milyona eski kasa dolu i20 mi, yoksa yeni kasa i20 veya Egea mı?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Sorunsuz", "Otomatik", "Şehir İçi", "Öğrenci", "Piyasa Aracı"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/3/3b/Hyundai_i20_%28BC3%29_IMG_3542.jpg",
@@ -433,6 +451,7 @@ const videoVerileri = [
     },
     {
         hikaye: "Evin ikinci aracı olacak; 2.2 - 2.3 milyon TL bütçem var, donanımlı, konforlu, yalıtımı iyi ve piyasası üzmeyecek otomatik bir C-SUV arıyorum.",
+        gercekSoru: "2.3 milyona donanımlı, konforlu ve piyasası üzmeyecek otomatik SUV arıyorum; ne önerirsiniz?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Otomatik", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/d/dc/2024_Nissan_Qashqai_e-Power_IMG_2187.jpg",
@@ -457,6 +476,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.2 - 2.4 milyon TL bütçem var; uzun yıllar sorunsuz bineceğim, şanzıman derdi olmayan, donanımı ağzına kadar dolu ve geniş bir D segmenti sedan arıyorum.",
+        gercekSoru: "Sence 2023 Honda Accord Executive Plus mı, yoksa Skoda Superb Premium mu?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/b/ba/2021_Honda_Accord_Sport_2.0T%2C_front_right%2C_09-06-2022.jpg",
@@ -481,6 +501,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.8 - 1.9 milyon TL bütçem var; eski tasarım araçlar yerine güncel kasalı, güçlü turbolu ve donanımlı sıfır ayarında bir C segmenti hatchback arıyorum.",
+        gercekSoru: "Sıfır Renault Megane 1.3 TCe 1.890 civarı olur mu, alınır mı?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Otomatik", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ec/0_Hyundai_i30_%28PD%29_1.jpg",
@@ -505,6 +526,7 @@ const videoVerileri = [
     },
     {
         hikaye: "650 - 740 bin TL bütçem var; hem ailemle kullanabileceğim geniş bagajlı hem de ticari gibi hissettirmeyen, konforlu ve motoru sağlam manuel bir araç arıyorum.",
+        gercekSoru: "2016 Ford Tourneo Courier 1.6 TDCi nasıl araçtır, 600 - 700 bin TL bandında alınır mı?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Aile", "Sorunsuz", "Manuel", "Az Yakan", "Şehir İçi", "Parçası Ucuz"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f8/2014_Ford_Tourneo_Courier_%28fl%29.jpg",
@@ -529,6 +551,7 @@ const videoVerileri = [
     },
     {
         hikaye: "Yaşım genç, Polo'dan geçeceğim; 1.6 milyon TL bütçem var, hem yerden biraz yüksek hem yol tutuşu ve sürüşü keyifli otomatik bir otomobil arıyorum.",
+        gercekSoru: "1.6 milyon bütçem var, Polo'dan geçeceğim; yaşım genç, 2023 Ford Puma ST-Line mı, yoksa Focus 1.0 EcoBoost Active X mi?",
         kanal: "And Mehmet Çetin",
         etiketler: ["Otomatik", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/7/75/2018_Ford_Focus_ST-Line_X_1.0.jpg",
@@ -553,6 +576,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.7 - 1.8 milyon TL bütçem var; uzun yolda yormayan, konforlu, hem sportif tasarımlı hem de geniş bagajlı otomatik bir otomobil arıyorum.",
+        gercekSoru: "Selamünaleyküm abi, 26 yaşındayım, tır şoförüyüm; 2 haftada bir Edirne - İstanbul arası gidip geliyorum, 1.700 - 2.000 arası konfor odaklı hangi modeli önerirsin?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Genç İşi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/2/28/Peugeot_408_%28crossover%29_1X7A7195.jpg",
@@ -577,6 +601,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.1 - 2.2 milyon TL bütçem var; geniş ailem için 7 kişilik, cam tavanlı, koltuk ısıtma/soğutmalı ve donanım eksiği olmayan otomatik bir SUV arıyorum.",
+        gercekSoru: "Abi selamlar, bütçem 2.200, evin ikinci aracı olacak, yokuşlu yerde evim; Opel Grandland GS, Peugeot 3008 GT, Chery Tiggo 8 ve Sportage Vision arasından ne tavsiye edersin?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ee/Chery_Tiggo_8_Plus_Kunpeng_front_quarter_at_a_Chery_dealership.jpg",
@@ -601,6 +626,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.7 - 1.8 milyon TL bütçem var; yeni model, aktif güvenlik donanımları tam, yüksek sürüşlü ve sorunsuz otomatik bir B-SUV arıyorum.",
+        gercekSoru: "Bayon 1.650, Arona 1.720, Taigo 1.780, T-Cross 1.900; sorunsuzluk önemli, hangisini önerirsiniz?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Volkswagen_Taigo_1X7A0350.jpg",
@@ -625,6 +651,7 @@ const videoVerileri = [
     },
     {
         hikaye: "500 - 550 bin TL bütçem var; beni sanayiye düşürmeyecek, parçası her yerde bulunan ve 1-2 yıl masrafsız idare edecek bir aile aracı arıyorum.",
+        gercekSoru: "İyi akşamlar, 550.000 bütçeyle bir sene idare edebilecek, fazla masraf açmayacak benzinli bir araç arıyorum; tavsiyen var mıdır?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Sorunsuz", "Manuel", "Piyasa Aracı", "Şehir İçi", "Parçası Ucuz"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Fiat_Linea.jpg",
@@ -649,6 +676,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.35 - 1.45 milyon TL bütçem var; ailemle kullanabileceğim ferah, yalıtımı ve konforu sınıfının üzerinde, yüksek kilometreli olmayan otomatik bir hatchback arıyorum.",
+        gercekSoru: "1.2 - 1.3 milyona kadar araç almayı, 2-3 yıl içinde değiştirmeyi düşünüyorum; bu süre zarfında problem yaratmayacak yaş ve hangi model araç önerirsiniz?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/8/83/2019_Skoda_Scala_SE_TDi_1.6_Front.jpg",
@@ -673,6 +701,7 @@ const videoVerileri = [
     },
     {
         hikaye: "2.2 - 2.3 milyon TL bütçem var; hem şehir içi yakıt tüketimi çok düşük olsun hem de uzun yolda şarj bekleme derdi olmayan, donanımlı ve geniş bir aile SUV'u arıyorum.",
+        gercekSoru: "Merhaba, BYD Seal U DM-i modeli hakkında bilgi verebilir misiniz? Sizce alınır mı, ne gibi olumlu olumsuz yanı vardır, servis konusunda sorun çeker miyim?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/0/02/2023_BYD_Song_Plus_DM-i_%28front%29.jpg",
@@ -697,6 +726,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.8 milyon TL bütçem var; ailemle kullanabileceğim geniş bagajlı, tüketimi düşük, konforlu ve fiyat/performans oranı yüksek tam elektrikli bir otomobil arıyorum.",
+        gercekSoru: "Dolphin mi, ë-C4 X 156 HP mi, 2020 i20 mi, bir de Egea'nın hangisi?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/ef/2025_Citro%C3%ABn_C4_DSC_9296.jpg",
@@ -721,6 +751,7 @@ const videoVerileri = [
     },
     {
         hikaye: "26 yaşındayım, 1.7 - 1.8 milyon TL bütçem var; geniş iç hacimli, yalıtımı üst düzey, konforlu ve yürütme maliyeti üzmeyecek otomatik bir D segmenti sedan arıyorum.",
+        gercekSoru: "Oğuzhan Bey yaşım 26, sedan model düşünüyorum; baktığım modeller 2020 B8.5 Business Passat, A3 ve 2023 FE1 Civic. Hangi modeli neye göre seçmeliyim?",
         kanal: "Otomobil Günlüklerim",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Piyasa Aracı", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/1/11/Volkswagen_Passat_B8_GTE_%282019%29_IMG_0384.jpg",
@@ -745,6 +776,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1 milyon TL bütçem var; ailemle kullanabileceğim, donanımlı, cam tavanlı ve yüksek sürüş pozisyonuna sahip otomatik bir SUV arıyorum.",
+        gercekSoru: "Ankara'dayım, otomatik aile için SUV bakıyorum; 1 milyon max, yıllık 30.000 km; ix35 mi Sportage mı?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Otomatik", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/0/06/2011_Kia_Sportage_EX_--_10-12-2010.jpg",
@@ -769,6 +801,7 @@ const videoVerileri = [
     },
     {
         hikaye: "24 yaşındayım, 1 milyon TL bütçem var; sıradan bir binek araç yerine oturaklı, arkadan itişli ve keyifli klasik bir Alman sedanı almak istiyorum.",
+        gercekSoru: "Abi iyi yayınlar, 24 yaşındayım, ilk arabamı alacağım, 1 milyon bütçe var; E39'u gözüm kesmiyor, yakışıklı ne önerirsiniz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Otomatik", "Genç İşi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/b/b2/2000-2003_BMW_525i_%28E39%29_Executive_sedan_%282010-10-02%29_01.jpg",
@@ -793,6 +826,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.3 milyon TL bütçem var; eşimin de rahat kullanabileceği, bebeğimizle uzun yola da çıkabileceğimiz yüksek, otomatik ve sorunsuz bir SUV arıyorum.",
+        gercekSoru: "1.3 milyona yüksek SUV; hanımın da kullanabileceği, bebeğimizle de rahat seyahat edebileceğimiz otomatik sorunsuz araç arıyorum, yardımcı olur musunuz?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/a/a3/2016_Renault_Kadjar_Dynamique_NAV_DCi_1.5_Front.jpg",
@@ -817,6 +851,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.4 - 1.5 milyon TL bütçem var; sanayiye uğramayacağım, yalıtımı iyi, donanımlı ve ailemle uzun yıllar sorunsuz binebileceğim otomatik bir sedan arıyorum.",
+        gercekSoru: "İlanımı yorumlar mısınız? Yayından gelene 1.490, emsallerine göre uygun yazdım (2019 Corolla 1.6 Flame X-Pack).",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Piyasa Aracı", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Toyota_Corolla_Limousine_Hybrid_Genf_2019_1Y7A5576.jpg",
@@ -841,6 +876,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.8 - 1.9 milyon TL bütçem var; hem genç ve şık tasarımlı hem de ferah, performansı tatmin edici, 4 silindirli sorunsuz otomatik bir crossover arıyorum.",
+        gercekSoru: "10 sene 150.000 km'dir 1.2 Jetta kullanıyorum; maksimum 1.9'a fiyat performans, sorunsuzluk olarak en mantıklı bunu (2023 Hyundai Kona 1.0 T-GDI) buldum.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Genç İşi", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/6/6a/Kia_XCeed_%282022%29_1X7A6475.jpg",
@@ -865,6 +901,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.1 milyon TL bütçem var; konforlu, donanımlı ve az yakan bir otomatik hatchback arıyorum, filo çıkması yüksek kilometreli araçlarla uğraşmak istemiyorum.",
+        gercekSoru: "Bütçe 1.1 milyonmuş abi; konforlu otomatik hatchback araba lazım, Scala düşünüyorum ama sanırım o fiyata filo ya da şirket çıkması olur genelde, siz olsanız alır mıydınız?",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Sorunsuz", "Otomatik", "Az Yakan", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://www.exhaustnotes.com.au/wp-content/uploads/2019/07/65489633_495793024560816_4181611031610523648_n.jpg",
@@ -889,6 +926,7 @@ const videoVerileri = [
     },
     {
         hikaye: "Öğrenciyim, okulla yurt arasında kullanmak için maksimum 750-800 bin TL bütçem var; gösterişli, az yakan ve her yerde karşımıza çıkmayan bir araç arıyorum.",
+        gercekSoru: "Öğrenciyim, okulla yurt arasında kullanmak için maksimum 600.000 liraya önerinizi bekliyorum (2009 otomatik Honda Civic / Focus / A3).",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Öğrenci", "Manuel", "Az Yakan", "Şehir İçi", "Genç İşi"],
         resimUrl: "https://upload.wikimedia.org/wikipedia/commons/e/e5/Alfa-Romeo_MiTO_%28Schaffhausen%2C_2021%29_%28cropped%29.jpg",
@@ -913,6 +951,7 @@ const videoVerileri = [
     },
     {
         hikaye: "700-800 bin TL bütçem var; şehir içi günlük 200-300 km yol yapıyorum, sorun çıkarmasın ve az yaksın.",
+        gercekSoru: "Şimdi iki araba arasında kaldım (2020 Egea 1.4 Fire vs 2013 Clio 4); şehir içi günlük 200-300 km yol yapıyorum, bana tek önemli sorun çıkarmasın, az yaksın.",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Sorunsuz", "Manuel", "Az Yakan", "Piyasa Aracı", "Şehir İçi", "Parçası Ucuz"],
         resimUrl: "https://www.fiat.com.tr/content/dam/fiat2023/tr/egea/models/egea-sedan-easy-2.png",
@@ -937,6 +976,7 @@ const videoVerileri = [
     },
     {
         hikaye: "1.1 milyon TL bütçem var; ailemle kullanacağım, az yaksın, performansı iyi olsun, sorun çıkarmasın, sürüşü zevkli olsun, iyi bir malzeme kalitesi olsun ve piyasası hızlı olsun.",
+        gercekSoru: "2017 Ford Focus 1.5 TDCi Trend X otomatik alınır mı? (~1.1 milyon TL bütçe, aile için az yakan, sorunsuz, sürüşü keyifli ve piyasası hızlı araç).",
         kanal: "2CR - Serhat İnci",
         etiketler: ["Aile", "Sorunsuz", "Otomatik", "Az Yakan", "Piyasa Aracı", "Şehir İçi", "Uzun Yol"],
         resimUrl: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZfJl18JemjzqIcmrQEJTxqt0YxFf4oiHGIjBrz1eldChrtyAmrzn7rIj&s=10",
