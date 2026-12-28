@@ -69,6 +69,11 @@
             "Parçası Ucuz"
         ];
 
+        const ARAMA_BOS_KELIMELER = new Set([
+            "vs", "v", "ve", "ile", "ya", "da", "de", "mi", "mı", "mu", "mü",
+            "yoksa", "arasında", "arasinda", "kaldım", "kaldim", "alınır", "alinir"
+        ]);
+
         const SAYFA_BASINA_ARAC = 10;
         let mevcutSayfa = 1;
         let aktifListe = videoVerileri;
@@ -393,6 +398,7 @@
 
                 const hamHavuz = `${item.hikaye} ${item.gercekSoru || ''} ${item.kanal || ''} ${(item.etiketler || []).join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.sanzimanDetay || ''} ${item.fiyat} ${noktasizFiyat} ${virgulsuzFiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`;
                 const havuz = metinNormalize(hamHavuz);
+                const havuzBosluksuz = havuz.replace(/\s+/g, '');
 
                 const etiketUyumu = seciliEtiketler.every(secili => {
                     const arananEtiket = metinNormalize(secili).split(' ')[0];
@@ -408,10 +414,15 @@
                 if (!etiketUyumu) return false;
 
                 if (!hamArama) return true;
-                const kelimeler = hamArama.split(/\s+/);
+                const kelimeler = hamArama
+                    .split(/\s+/)
+                    .filter(k => k && !ARAMA_BOS_KELIMELER.has(k.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()));
+
+                if (kelimeler.length === 0) return true;
+
                 return kelimeler.every(k => {
                     const normKelime = metinNormalize(k).split(' ').pop();
-                    return havuz.includes(normKelime);
+                    return havuz.includes(normKelime) || havuzBosluksuz.includes(normKelime);
                 });
             });
 
