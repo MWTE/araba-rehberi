@@ -3,81 +3,213 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senaryoya Göre Araç Rehberi</title>
+    <title>Araç Senaryo Rehberi</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <header class="ust-bar">
-        <div class="baslik-grubu">
-            <h1>Araç Senaryo Rehberi</h1>
-            <span id="kayitSayaci" class="kayit-sayaci"></span>
-        </div>
-        <div class="sag-kontrol-grubu">
-            <div class="sag-arama">
-                <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara..." autocomplete="off">
+        <div class="ust-bar-ic">
+            <div class="marka-alani" onclick="gorunumDegistir('ana')">
+                <div class="marka-logo">AS</div>
+                <div class="baslik-grubu">
+                    <h1>Araç Senaryo Rehberi</h1>
+                    <span id="ustSayac" class="kayit-sayaci"></span>
+                </div>
             </div>
-            <div class="filtre-tetik-satiri">
-                <button type="button" id="filtreAcBtn" class="filtre-ac-btn" onclick="filtrePaneliAcKapat()">
-                    <span>Filtrele</span>
-                    <span id="filtreSayacRozet" class="filtre-sayac-rozet" style="display:none;">0</span>
-                    <span id="filtreOk">▾</span>
-                </button>
-                <button type="button" id="filtreSifirlaBtn" class="filtre-sifirla-link" style="display:none;" onclick="filtreleriTemizle()">
-                    Temizle
-                </button>
-            </div>
+            <nav class="ust-nav">
+                <button type="button" id="navAnaBtn" class="nav-btn aktif" onclick="gorunumDegistir('ana')">Ana Sayfa</button>
+                <button type="button" id="navSihirbazBtn" class="nav-btn vurgu" onclick="sihirbazBaslat()">Sihirbazı Başlat</button>
+                <button type="button" id="navListeBtn" class="nav-btn" onclick="tumAraclariListele()">Tüm Araçlar</button>
+            </nav>
         </div>
     </header>
 
-    <section id="filtrePaneli" class="filtre-paneli">
-        <div class="filtre-panel-ic">
-            <span class="filtre-ipucu">Birden fazla özellik seçebilirsiniz (seçilenlerin tümünü karşılayan araçlar listelenir):</span>
-            <div id="filtreChipListesi" class="filtre-chip-listesi"></div>
+    <!-- 1. AŞAMA: ANA EKRAN -->
+    <section id="anaEkran" class="ana-ekran">
+        <div class="hero-kutu">
+            <span class="hero-rozet">Gerçek İzleyici Soruları & Uzman Yorumları</span>
+            <h2>Sana Uygun Arabayı 3 Adımda Bul</h2>
+            <p class="hero-aciklama">Kullanım amacını, piyasa hızını ve öncelikli beklentini seç; yüzlerce ilan arasında kaybolmadan bütçene ve niyetine uyan senaryoları anında gör.</p>
+            <div class="hero-buton-grubu">
+                <button type="button" class="btn-ana" onclick="sihirbazBaslat()">Başla — Sana Uygun Arabayı Bul</button>
+                <button type="button" class="btn-ikincil" onclick="tumAraclariListele()">Tüm Araçları Listele</button>
+            </div>
+            <div class="hero-istatistikler" id="heroIstatistikler"></div>
+        </div>
+
+        <div class="vitrin-bolumu">
+            <div class="vitrin-ust">
+                <h3>Öne Çıkan Senaryolar</h3>
+                <button type="button" class="vitrin-link-btn" onclick="tumAraclariListele()">Tümünü Gör →</button>
+            </div>
+            <div id="vitrinGrid" class="vitrin-grid"></div>
         </div>
     </section>
 
-    <main class="liste-alani">
-        <div id="satirListesi" class="satir-konteyner"></div>
-        <div id="sayfalamaAlani" class="sayfalama-alani"></div>
-    </main>
+    <!-- 3 ADIMLI KEŞİF SİHİRBAZI -->
+    <section id="sihirbazBolumu" class="sihirbaz-bolumu gizli">
+        <div class="sihirbaz-kart">
+            <div class="ilerleme-ust">
+                <span id="sihirbazAdimEtiket">Adım 1 / 3</span>
+                <span id="sihirbazEslesmeEtiket"></span>
+            </div>
+            <div class="ilerleme-cubuk">
+                <div id="ilerlemeDolgu" class="ilerleme-dolgu" style="width: 33.33%;"></div>
+            </div>
+
+            <div id="sihirbazIcerik"></div>
+
+            <div class="sihirbaz-alt-bar">
+                <button type="button" id="sihirbazGeriBtn" class="btn-geri" onclick="sihirbazGeri()">← Geri</button>
+                <div class="sihirbaz-sag-butonlar">
+                    <button type="button" id="sihirbazSonucBtn" class="btn-sonuc-goster" onclick="sonucEkraninaGec()">Sonuçları Göster</button>
+                    <button type="button" id="sihirbazIleriBtn" class="btn-sonraki" onclick="sihirbazIleri()">Sonraki →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. AŞAMA: SONUÇ VE DETAYLI FİLTRE EKRANI -->
+    <section id="sonucEkrani" class="sonuc-ekrani gizli">
+        <div id="filtreOverlay" class="filtre-overlay" onclick="mobilFiltreKapat()"></div>
+
+        <div class="sonuc-layout">
+            <!-- SOL FİLTRE PANELİ (MOBİLDE ÇEKMECE) -->
+            <aside id="filtreSidebar" class="filtre-sidebar">
+                <div class="sidebar-baslik-satir">
+                    <h3>Filtrele</h3>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <button type="button" class="filtre-sifirla-btn" onclick="tumFiltreleriTemizle()">Temizle</button>
+                        <button type="button" class="sidebar-kapat-btn" onclick="mobilFiltreKapat()">Kapat ✕</button>
+                    </div>
+                </div>
+
+                <!-- Fiyat Aralığı -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Fiyat Aralığı (TL)</span>
+                    <div class="fiyat-input-satir">
+                        <input type="number" id="minFiyatInput" placeholder="Min TL" step="50000" min="0" oninput="fiyatInputDegisti()">
+                        <input type="number" id="maxFiyatInput" placeholder="Max TL" step="50000" min="0" oninput="fiyatInputDegisti()">
+                    </div>
+                    <div id="hizliFiyatListesi" class="hizli-fiyat-listesi"></div>
+                </div>
+
+                <!-- Vites Tipi -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Vites Tipi</span>
+                    <div id="filtreVitesListesi" class="filtre-liste"></div>
+                </div>
+
+                <!-- Yakıt Tipi -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Yakıt Tipi</span>
+                    <div id="filtreYakitListesi" class="filtre-liste"></div>
+                </div>
+
+                <!-- Kasa Tipi -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Kasa Tipi</span>
+                    <div id="filtreKasaListesi" class="filtre-liste"></div>
+                </div>
+
+                <!-- Kullanım Amacı -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Kullanım Amacı</span>
+                    <div id="filtreAmacListesi" class="filtre-liste"></div>
+                </div>
+
+                <!-- Piyasa Hızı -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Piyasa Hızı</span>
+                    <div id="filtrePiyasaListesi" class="filtre-liste"></div>
+                </div>
+
+                <!-- Öncelikli Beklenti -->
+                <div class="filtre-grup">
+                    <span class="filtre-grup-baslik">Öncelikli Beklenti</span>
+                    <div id="filtreBeklentiListesi" class="filtre-liste"></div>
+                </div>
+
+                <button type="button" class="mobil-filtre-uygula" onclick="mobilFiltreKapat()">Sonuçları Gör</button>
+            </aside>
+
+            <!-- SAĞ SONUÇ ALANI -->
+            <main class="sonuc-icerik">
+                <div class="arama-ve-bilgi-kart">
+                    <div class="ust-arama-satiri">
+                        <div class="arama-kutusu">
+                            <input type="text" id="aramaGirdisi" placeholder="Hikaye, marka, kanal, bütçe ara... (örn: ds4 vs tonale)" autocomplete="off">
+                        </div>
+                        <button type="button" class="mobil-filtre-btn" onclick="mobilFiltreAc()">
+                            <span>Filtrele</span>
+                            <span id="mobilFiltreRozet" class="mobil-filtre-rozet gizli">0</span>
+                        </button>
+                    </div>
+
+                    <div class="bilgi-ve-etiketler">
+                        <div id="sonucOzetYazi" class="sonuc-ozet-yazi"></div>
+                        <select id="siralamaSelect" class="siralama-select" onchange="siralamaDegisti()">
+                            <option value="varsayilan">Sıralama: Varsayılan</option>
+                            <option value="fiyat-artan">Fiyat: Düşükten Yükseğe</option>
+                            <option value="fiyat-azalan">Fiyat: Yüksekten Düşüğe</option>
+                            <option value="yil-yeni">Model Yılı: En Yeni</option>
+                        </select>
+                    </div>
+
+                    <div id="aktifFiltreBar" class="aktif-filtre-bar"></div>
+                </div>
+
+                <div id="yakinSonucUyari" class="yakin-sonuc-uyari gizli"></div>
+                <div id="satirListesi" class="satir-konteyner"></div>
+                <div id="sayfalamaAlani" class="sayfalama-alani"></div>
+            </main>
+        </div>
+    </section>
 
     <script src="veriler.js"></script>
     <script>
-        const satirListesi = document.getElementById('satirListesi');
-        const sayfalamaAlani = document.getElementById('sayfalamaAlani');
-        const aramaGirdisi = document.getElementById('aramaGirdisi');
-        const kayitSayaci = document.getElementById('kayitSayaci');
-        const filtrePaneli = document.getElementById('filtrePaneli');
-        const filtreAcBtn = document.getElementById('filtreAcBtn');
-        const filtreSayacRozet = document.getElementById('filtreSayacRozet');
-        const filtreSifirlaBtn = document.getElementById('filtreSifirlaBtn');
-        const filtreOk = document.getElementById('filtreOk');
-        const filtreChipListesi = document.getElementById('filtreChipListesi');
-
-        const FILTRE_SECENEKLERI = [
-            "Öğrenci",
-            "Genç İşi",
-            "Sorunsuz",
-            "Aile",
-            "Otomatik",
-            "Manuel",
-            "Az Yakan",
-            "Piyasa Aracı",
-            "Şehir İçi",
-            "Uzun Yol",
-            "Parçası Ucuz"
+        /* =========================================================
+           1. VERİ NORMALİZASYON KATMANI (veriler.js DOKUNULMAZ)
+           ========================================================= */
+        const AMAC_SECENEKLERI = [
+            { id: "Genç İşi & Sportif", ad: "Genç İşi & Sportif", aciklama: "Dinamik tasarım, keyifli sürüş" },
+            { id: "Aile & Geniş Hacim", ad: "Aile & Geniş Hacim", aciklama: "Ferah kabin, büyük bagaj" },
+            { id: "Şehir İçi & Ekonomik", ad: "Şehir İçi & Ekonomik", aciklama: "Pratik boyut, düşük masraf" },
+            { id: "Uzun Yol & Konfor", ad: "Uzun Yol & Konfor", aciklama: "Yalıtım, oturaklı sürüş" }
         ];
+
+        const PIYASA_SECENEKLERI = [
+            { id: "Çeyrek Altın", ad: "Çeyrek Altın (Hızlı Satılır)", aciklama: "Piyasada çok hızlı nakde döner" },
+            { id: "Dengeli Piyasa", ad: "Dengeli Piyasa", aciklama: "Doğru fiyatla makul sürede satılır" },
+            { id: "Ağır / Keyif Arabası", ad: "Ağır / Keyif Arabası", aciklama: "Niş, kupon veya meraklısına özel" },
+            { id: "Hepsi", ad: "Hepsi Olur", aciklama: "Piyasa hızı fark etmez" }
+        ];
+
+        const BEKLENTI_SECENEKLERI = [
+            { id: "Sorunsuzluk", ad: "Sorunsuzluk", aciklama: "Sanayiye uğratmayan, dayanıklı" },
+            { id: "Performans", ad: "Performans", aciklama: "Güçlü motor, dinamik sürüş" },
+            { id: "Yakıt Ekonomisi", ad: "Yakıt Ekonomisi", aciklama: "Az yakan dizel, hibrit, LPG, EV" },
+            { id: "Donanım & Prestij", ad: "Donanım & Prestij", aciklama: "Dolu paket, premium hissiyat" },
+            { id: "Hepsi", ad: "Hepsi Olur", aciklama: "Fark etmez, hepsini göster" }
+        ];
+
+        const HIZLI_FIYATLAR = [
+            { etiket: "600 Bin Altı", min: null, max: 600000 },
+            { etiket: "600B - 1M", min: 600000, max: 1000000 },
+            { etiket: "1M - 1.8M", min: 1000000, max: 1800000 },
+            { etiket: "1.8M - 2.5M", min: 1800000, max: 2500000 },
+            { etiket: "2.5M+", min: 2500000, max: null }
+        ];
+
+        const VITES_SECENEKLERI = ["Otomatik", "Manuel"];
+        const YAKIT_SECENEKLERI = ["Benzin", "Dizel", "LPG", "Hibrit", "Elektrik"];
+        const KASA_SECENEKLERI = ["Sedan", "Hatchback", "SUV / Crossover", "Station Wagon", "Coupe", "MPV / Ticari"];
 
         const ARAMA_BOS_KELIMELER = new Set([
             "vs", "v", "ve", "ile", "ya", "da", "de", "mi", "mı", "mu", "mü",
             "yoksa", "arasında", "arasinda", "kaldım", "kaldim", "alınır", "alinir"
         ]);
-
-        const SAYFA_BASINA_ARAC = 10;
-        let mevcutSayfa = 1;
-        let aktifListe = videoVerileri;
-        let seciliEtiketler = [];
 
         const YT_IKON_SVG = `<svg class="yt-btn-ikon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
 
@@ -108,23 +240,172 @@
             return `${trKucuk} ${metinSade(metin)}`;
         }
 
-        function levenshteinMesafesi(a, b) {
-            const m = a.length;
-            const n = b.length;
-            const dp = Array.from({ length: n + 1 }, (_, i) => i);
+        function fiyatAraligiAyristir(fiyatStr) {
+            const temiz = String(fiyatStr || '').replace(/\./g, '');
+            const sayilar = temiz.match(/\d+/g);
+            if (!sayilar || sayilar.length === 0) return { min: 0, max: 0 };
+            const min = Number(sayilar[0]);
+            const max = sayilar.length > 1 ? Number(sayilar[1]) : min;
+            return { min, max };
+        }
 
+        function yilAyristir(yilStr) {
+            const sayilar = String(yilStr || '').match(/\d{4}/g);
+            if (!sayilar || sayilar.length === 0) return 0;
+            return Math.max(...sayilar.map(Number));
+        }
+
+        function motorGucuMax(gucStr) {
+            const sayilar = String(gucStr || '').match(/\d+/g);
+            if (!sayilar) return 0;
+            const adaylar = sayilar.map(Number).filter(n => n >= 50 && n <= 900);
+            return adaylar.length ? Math.max(...adaylar) : 0;
+        }
+
+        function piyasaHiziBelirle(item) {
+            const s = metinSade(item.satisHizi || '');
+            if (s.includes('yavas') || s.includes('kupon') || s.includes('nis ') || s.includes('nis,')) {
+                return "Ağır / Keyif Arabası";
+            }
+            if (s.includes('cok hizli') || s.includes('ceyrek altin') || s.includes('piyasa araci') || s.includes('en hizli')) {
+                return "Çeyrek Altın";
+            }
+            return "Dengeli Piyasa";
+        }
+
+        function kullanimAmaclariBelirle(item) {
+            const et = (item.etiketler || []).map(metinSade);
+            const sonuc = new Set();
+            if (et.some(e => e.includes('genc'))) sonuc.add("Genç İşi & Sportif");
+            if (et.some(e => e.includes('aile'))) sonuc.add("Aile & Geniş Hacim");
+            if (et.some(e => e.includes('sehir') || e.includes('ogrenci') || e.includes('az yak') || e.includes('parca'))) {
+                sonuc.add("Şehir İçi & Ekonomik");
+            }
+            if (et.some(e => e.includes('uzun yol'))) sonuc.add("Uzun Yol & Konfor");
+            if (sonuc.size === 0) sonuc.add("Şehir İçi & Ekonomik");
+            return Array.from(sonuc);
+        }
+
+        function beklentilerBelirle(item) {
+            const et = (item.etiketler || []).map(metinSade);
+            const birlesik = metinSade(`${item.markaModel} ${item.hikaye} ${item.gercekSoru || ''} ${item.tutulanDonanim || ''} ${item.yakit || ''}`);
+            const hp = motorGucuMax(item.motorGucu);
+            const sonuc = new Set();
+
+            if (et.some(e => e.includes('sorunsuz')) || birlesik.includes('sorunsuz')) {
+                sonuc.add("Sorunsuzluk");
+            }
+            if (et.some(e => e.includes('az yak')) || birlesik.includes('elektrik') || birlesik.includes('hibrit') || birlesik.includes('lpg')) {
+                sonuc.add("Yakıt Ekonomisi");
+            }
+            if (hp >= 150 || birlesik.includes('performans') || birlesik.includes('hot hatch') || birlesik.includes('i20 n') || birlesik.includes('gti') || birlesik.includes('320i') || birlesik.includes('520i') || birlesik.includes('a5') || birlesik.includes('seal awd') || birlesik.includes('e 250') || birlesik.includes('e39') || birlesik.includes('formentor')) {
+                sonuc.add("Performans");
+            }
+            if (
+                birlesik.includes('mercedes') || birlesik.includes('bmw') || birlesik.includes('audi') ||
+                birlesik.includes('volvo') || birlesik.includes('ds 7') || birlesik.includes('ds 4') ||
+                birlesik.includes('donanim') || birlesik.includes('prestij') || birlesik.includes('dolu') ||
+                birlesik.includes('tiggo 8') || birlesik.includes('id.7') || birlesik.includes('tonale') ||
+                birlesik.includes('togg') || birlesik.includes('tesla') || birlesik.includes('accord') ||
+                birlesik.includes('superb') || birlesik.includes('passat')
+            ) {
+                sonuc.add("Donanım & Prestij");
+            }
+            if (sonuc.size === 0) sonuc.add("Sorunsuzluk");
+            return Array.from(sonuc);
+        }
+
+        function vitesTipleriBelirle(sanzimanStr) {
+            const s = metinSade(sanzimanStr || '');
+            const sonuc = [];
+            if (s.includes('otomatik')) sonuc.push("Otomatik");
+            if (s.includes('manuel')) sonuc.push("Manuel");
+            return sonuc.length ? sonuc : ["Manuel"];
+        }
+
+        function yakitTipleriBelirle(yakitStr) {
+            const s = metinSade(yakitStr || '');
+            const sonuc = [];
+            if (s.includes('benzin')) sonuc.push("Benzin");
+            if (s.includes('dizel')) sonuc.push("Dizel");
+            if (s.includes('lpg')) sonuc.push("LPG");
+            if (s.includes('hibrit') || s.includes('hybrid')) sonuc.push("Hibrit");
+            if (s.includes('elektrik')) sonuc.push("Elektrik");
+            return sonuc.length ? sonuc : ["Benzin"];
+        }
+
+        function kasaTipleriBelirle(kasaStr) {
+            const s = metinSade(kasaStr || '');
+            const sonuc = [];
+            if (s.includes('sedan') || s.includes('fastback') || s.includes('sportback')) sonuc.push("Sedan");
+            if (s.includes('hatchback') || s.includes('hb')) sonuc.push("Hatchback");
+            if (s.includes('suv') || s.includes('crossover')) sonuc.push("SUV / Crossover");
+            if (s.includes('station') || s.includes('wagon') || s.includes('variant') || s.includes('combi')) sonuc.push("Station Wagon");
+            if (s.includes('coupe')) sonuc.push("Coupe");
+            if (s.includes('mpv') || s.includes('minivan') || s.includes('panelvan')) sonuc.push("MPV / Ticari");
+            return sonuc.length ? Array.from(new Set(sonuc)) : ["Sedan"];
+        }
+
+        // Her araç için zenginleştirilmiş metadata önbelleği
+        const aracMeta = videoVerileri.map((item, idx) => {
+            const fiyatAralik = fiyatAraligiAyristir(item.fiyat);
+            const hamHavuz = `${item.hikaye} ${item.gercekSoru || ''} ${item.kanal || ''} ${(item.etiketler || []).join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.sanzimanDetay || ''} ${item.fiyat} ${(item.fiyat || '').replace(/\./g, '')} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`;
+            return {
+                idx,
+                item,
+                minFiyat: fiyatAralik.min,
+                maxFiyat: fiyatAralik.max,
+                maxYil: yilAyristir(item.yilAraligi),
+                kullanimAmaclari: kullanimAmaclariBelirle(item),
+                piyasaHizi: piyasaHiziBelirle(item),
+                beklentiler: beklentilerBelirle(item),
+                vitesTipleri: vitesTipleriBelirle(item.sanziman),
+                yakitTipleri: yakitTipleriBelirle(item.yakit),
+                kasaTipleri: kasaTipleriBelirle(item.kasaTipi),
+                havuz: metinNormalize(hamHavuz),
+                havuzBosluksuz: metinNormalize(hamHavuz).replace(/\s+/g, ''),
+                havuzKelimeleri: Array.from(new Set(metinSade(hamHavuz).split(/[^a-z0-9]+/).filter(Boolean)))
+            };
+        });
+
+        /* =========================================================
+           2. UYGULAMA DURUMU (STATE)
+           ========================================================= */
+        const SAYFA_BASINA_ARAC = 10;
+        let mevcutGorunum = 'ana'; // 'ana' | 'sihirbaz' | 'sonuc'
+        let sihirbazAdim = 1; // 1 | 2 | 3
+        let mevcutSayfa = 1;
+        let aktifMetaListe = [];
+        let yakinEslesmeAktif = false;
+
+        const durum = {
+            amaclar: [],          // çoklu seçim
+            amacHepsiOlsun: false, // tik: true => VE (hepsi birden), false => VEYA (herhangi biri)
+            piyasaHizi: "Hepsi",  // tekli seçim
+            beklenti: "Hepsi",    // tekli seçim
+            vitesler: [],         // çoklu
+            yakitlar: [],         // çoklu
+            kasalar: [],          // çoklu
+            minFiyat: null,
+            maxFiyat: null,
+            arama: "",
+            siralama: "varsayilan"
+        };
+
+        /* =========================================================
+           3. YARDIMCI ARAMA (YAZIM HATASI TOLERANSI)
+           ========================================================= */
+        function levenshteinMesafesi(a, b) {
+            const m = a.length, n = b.length;
+            const dp = Array.from({ length: n + 1 }, (_, i) => i);
             for (let i = 1; i <= m; i++) {
-                let oncekiCapraz = dp[0];
+                let onceki = dp[0];
                 dp[0] = i;
                 for (let j = 1; j <= n; j++) {
                     const gecici = dp[j];
                     const maliyet = a[i - 1] === b[j - 1] ? 0 : 1;
-                    dp[j] = Math.min(
-                        dp[j] + 1,
-                        dp[j - 1] + 1,
-                        oncekiCapraz + maliyet
-                    );
-                    oncekiCapraz = gecici;
+                    dp[j] = Math.min(dp[j] + 1, dp[j - 1] + 1, onceki + maliyet);
+                    onceki = gecici;
                 }
             }
             return dp[n];
@@ -133,7 +414,6 @@
         function kelimeYakinMi(arananSade, havuzKelimeleri) {
             if (arananSade.length < 4 || /^\d+$/.test(arananSade)) return false;
             const maxMesafe = arananSade.length >= 6 ? 2 : 1;
-
             for (let i = 0; i < havuzKelimeleri.length; i++) {
                 const aday = havuzKelimeleri[i];
                 if (aday.length < 4 || Math.abs(aday.length - arananSade.length) > maxMesafe) continue;
@@ -142,67 +422,601 @@
             return false;
         }
 
-        function filtrePaneliAcKapat() {
-            const acikMi = filtrePaneli.classList.contains('acik');
-            if (acikMi) {
-                filtrePaneli.classList.remove('acik');
-                filtreOk.textContent = '▾';
-            } else {
-                filtrePaneli.classList.add('acik');
-                filtreOk.textContent = '▴';
-            }
-        }
-
-        function filtreChipOlustur() {
-            filtreChipListesi.innerHTML = '';
-            FILTRE_SECENEKLERI.forEach(etiket => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'filtre-chip' + (seciliEtiketler.includes(etiket) ? ' secili' : '');
-                btn.textContent = etiket;
-                btn.onclick = () => etiketSecBirak(etiket);
-                filtreChipListesi.appendChild(btn);
+        function aramaUyuyorMu(meta, hamArama) {
+            const temiz = (hamArama || '').trim();
+            if (!temiz) return true;
+            const kelimeler = temiz
+                .split(/\s+/)
+                .filter(k => k && !ARAMA_BOS_KELIMELER.has(k.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()));
+            if (kelimeler.length === 0) return true;
+            return kelimeler.every(k => {
+                const norm = metinSade(k);
+                return meta.havuz.includes(norm) || meta.havuzBosluksuz.includes(norm) || kelimeYakinMi(norm, meta.havuzKelimeleri);
             });
         }
 
-        function etiketSecBirak(etiket) {
-            if (seciliEtiketler.includes(etiket)) {
-                seciliEtiketler = seciliEtiketler.filter(e => e !== etiket);
-            } else {
-                seciliEtiketler.push(etiket);
+        /* =========================================================
+           4. FİLTRELEME & PUANLAMA (SIFIR SONUÇ KORUMASI DAHİL)
+           ========================================================= */
+        function metaUyuyorMu(meta, d, yoksay = null) {
+            if (yoksay !== 'amac' && d.amaclar.length > 0) {
+                const uyumlu = d.amacHepsiOlsun
+                    ? d.amaclar.every(a => meta.kullanimAmaclari.includes(a))
+                    : d.amaclar.some(a => meta.kullanimAmaclari.includes(a));
+                if (!uyumlu) return false;
             }
-            filtreDurumunuGuncelle();
-            filtreChipOlustur();
-            filtrele();
+            if (yoksay !== 'piyasa' && d.piyasaHizi !== "Hepsi") {
+                if (meta.piyasaHizi !== d.piyasaHizi) return false;
+            }
+            if (yoksay !== 'beklenti' && d.beklenti !== "Hepsi") {
+                if (!meta.beklentiler.includes(d.beklenti)) return false;
+            }
+            if (yoksay !== 'vites' && d.vitesler.length > 0) {
+                if (!d.vitesler.some(v => meta.vitesTipleri.includes(v))) return false;
+            }
+            if (yoksay !== 'yakit' && d.yakitlar.length > 0) {
+                if (!d.yakitlar.some(y => meta.yakitTipleri.includes(y))) return false;
+            }
+            if (yoksay !== 'kasa' && d.kasalar.length > 0) {
+                if (!d.kasalar.some(k => meta.kasaTipleri.includes(k))) return false;
+            }
+            if (yoksay !== 'fiyat') {
+                if (d.minFiyat !== null && meta.maxFiyat < d.minFiyat) return false;
+                if (d.maxFiyat !== null && meta.minFiyat > d.maxFiyat) return false;
+            }
+            if (yoksay !== 'arama' && !aramaUyuyorMu(meta, d.arama)) {
+                return false;
+            }
+            return true;
         }
 
-        function filtreleriTemizle() {
-            seciliEtiketler = [];
-            aramaGirdisi.value = '';
-            filtreDurumunuGuncelle();
-            filtreChipOlustur();
-            filtrele();
+        function yakinlikPuaniHesapla(meta, d) {
+            let puan = 0;
+            if (d.amaclar.length > 0) {
+                const eslesen = d.amaclar.filter(a => meta.kullanimAmaclari.includes(a)).length;
+                puan += eslesen * 3;
+            }
+            if (d.piyasaHizi !== "Hepsi" && meta.piyasaHizi === d.piyasaHizi) puan += 2;
+            if (d.beklenti !== "Hepsi" && meta.beklentiler.includes(d.beklenti)) puan += 2;
+            if (d.vitesler.length > 0 && d.vitesler.some(v => meta.vitesTipleri.includes(v))) puan += 2;
+            if (d.yakitlar.length > 0 && d.yakitlar.some(y => meta.yakitTipleri.includes(y))) puan += 2;
+            if (d.kasalar.length > 0 && d.kasalar.some(k => meta.kasaTipleri.includes(k))) puan += 2;
+            if (d.minFiyat !== null || d.maxFiyat !== null) {
+                const minOk = d.minFiyat === null || meta.maxFiyat >= d.minFiyat;
+                const maxOk = d.maxFiyat === null || meta.minFiyat <= d.maxFiyat;
+                if (minOk && maxOk) puan += 3;
+            }
+            if (aramaUyuyorMu(meta, d.arama) && d.arama.trim()) puan += 4;
+            return puan;
         }
 
-        function filtreDurumunuGuncelle() {
-            const adet = seciliEtiketler.length;
-            if (adet > 0) {
-                filtreAcBtn.classList.add('filtre-secili');
-                filtreSayacRozet.style.display = 'inline-block';
-                filtreSayacRozet.textContent = adet;
-                filtreSifirlaBtn.style.display = 'inline-block';
+        function listeyiSirala(liste) {
+            const kopya = [...liste];
+            if (durum.siralama === 'fiyat-artan') {
+                kopya.sort((a, b) => a.minFiyat - b.minFiyat);
+            } else if (durum.siralama === 'fiyat-azalan') {
+                kopya.sort((a, b) => b.maxFiyat - a.maxFiyat);
+            } else if (durum.siralama === 'yil-yeni') {
+                kopya.sort((a, b) => b.maxYil - a.maxYil);
+            }
+            return kopya;
+        }
+
+        function filtreleVeCiz(sayfayiSifirla = true) {
+            if (sayfayiSifirla) mevcutSayfa = 1;
+            const tamSonuc = aracMeta.filter(m => metaUyuyorMu(m, durum));
+
+            if (tamSonuc.length === 0) {
+                yakinEslesmeAktif = true;
+                aktifMetaListe = aracMeta
+                    .map(m => ({ meta: m, puan: yakinlikPuaniHesapla(m, durum) }))
+                    .sort((a, b) => b.puan - a.puan || a.meta.minFiyat - b.meta.minFiyat)
+                    .slice(0, 6)
+                    .map(x => x.meta);
             } else {
-                filtreAcBtn.classList.remove('filtre-secili');
-                filtreSayacRozet.style.display = 'none';
-                filtreSifirlaBtn.style.display = 'none';
+                yakinEslesmeAktif = false;
+                aktifMetaListe = listeyiSirala(tamSonuc);
+            }
+
+            aktifFiltreChipCiz();
+            sidebarFiltreleriniCiz();
+            sonucOzetCiz(tamSonuc.length);
+            satirlariCiz(aktifMetaListe);
+        }
+
+        /* =========================================================
+           5. GÖRÜNÜM GEÇİŞLERİ
+           ========================================================= */
+        function gorunumDegistir(yeni) {
+            mevcutGorunum = yeni;
+            document.getElementById('anaEkran').classList.toggle('gizli', yeni !== 'ana');
+            document.getElementById('sihirbazBolumu').classList.toggle('gizli', yeni !== 'sihirbaz');
+            document.getElementById('sonucEkrani').classList.toggle('gizli', yeni !== 'sonuc');
+
+            document.getElementById('navAnaBtn').classList.toggle('aktif', yeni === 'ana');
+            document.getElementById('navListeBtn').classList.toggle('aktif', yeni === 'sonuc');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function sihirbazBaslat() {
+            sihirbazAdim = 1;
+            sihirbazCiz();
+            gorunumDegistir('sihirbaz');
+        }
+
+        function tumAraclariListele() {
+            tumFiltreleriTemizle(false);
+            gorunumDegistir('sonuc');
+            filtreleVeCiz(true);
+        }
+
+        function sonucEkraninaGec() {
+            gorunumDegistir('sonuc');
+            filtreleVeCiz(true);
+        }
+
+        function vitrinAraciAc(gercekIndex) {
+            tumFiltreleriTemizle(false);
+            durum.arama = videoVerileri[gercekIndex].markaModel.split(' ').slice(0, 3).join(' ');
+            document.getElementById('aramaGirdisi').value = durum.arama;
+            gorunumDegistir('sonuc');
+            filtreleVeCiz(true);
+            setTimeout(() => {
+                const kart = document.getElementById(`kart-${gercekIndex}`);
+                if (kart && !kart.classList.contains('acik-kart')) {
+                    kartAcKapat(gercekIndex);
+                }
+            }, 80);
+        }
+
+        /* =========================================================
+           6. ANA EKRAN VİTRİN & İSTATİSTİKLER
+           ========================================================= */
+        function anaEkraniHazirla() {
+            const kanallar = new Set(videoVerileri.map(v => v.kanal).filter(Boolean));
+            const hizliSayisi = aracMeta.filter(m => m.piyasaHizi === 'Çeyrek Altın').length;
+            const enDusuk = Math.min(...aracMeta.map(m => m.minFiyat).filter(Boolean));
+            const enYuksek = Math.max(...aracMeta.map(m => m.maxFiyat).filter(Boolean));
+
+            document.getElementById('ustSayac').textContent = `${videoVerileri.length} araç senaryosu`;
+            document.getElementById('heroIstatistikler').innerHTML = `
+                <div><strong>${videoVerileri.length}</strong> Araç Senaryosu</div>
+                <div><strong>${kanallar.size}</strong> Uzman Kanal</div>
+                <div><strong>${hizliSayisi}</strong> Hızlı Satılan Araç</div>
+                <div><strong>${(enDusuk / 1000).toFixed(0)}B - ${(enYuksek / 1000000).toFixed(1)}M TL</strong> Aralık</div>
+            `;
+
+            // Farklı segmentlerden 4 vitrin kartı seç
+            const secimKriterleri = ['Egea', 'Corolla 1.8 Hybrid', 'BYD Seal AWD', 'C 200 AMG'];
+            const vitrinSecim = [];
+            secimKriterleri.forEach(k => {
+                const bulunan = aracMeta.find(m => m.item.markaModel.includes(k) && !vitrinSecim.includes(m));
+                if (bulunan) vitrinSecim.push(bulunan);
+            });
+            aracMeta.forEach(m => {
+                if (vitrinSecim.length < 4 && !vitrinSecim.includes(m) && m.item.resimUrl) {
+                    vitrinSecim.push(m);
+                }
+            });
+
+            document.getElementById('vitrinGrid').innerHTML = vitrinSecim.map(m => `
+                <article class="vitrin-kart" onclick="vitrinAraciAc(${m.idx})">
+                    ${m.item.resimUrl ? `<div class="vitrin-foto"><img src="${m.item.resimUrl}" alt="${m.item.markaModel}" loading="lazy"></div>` : ''}
+                    <div class="vitrin-govde">
+                        <span class="vitrin-etiket">${m.kullanimAmaclari[0] || 'Senaryo'}</span>
+                        <div class="vitrin-model">${m.item.markaModel}</div>
+                        <div class="vitrin-kanal">${m.item.kanal || 'Uzman Yorumu'}</div>
+                        <div class="vitrin-fiyat">${m.item.fiyat}</div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /* =========================================================
+           7. 3 ADIMLI KEŞİF SİHİRBAZI (CANLI SAYAÇ + VE/VEYA TİKİ)
+           ========================================================= */
+        function sihirbazGeri() {
+            if (sihirbazAdim === 1) {
+                gorunumDegistir('ana');
+                return;
+            }
+            sihirbazAdim -= 1;
+            sihirbazCiz();
+        }
+
+        function sihirbazIleri() {
+            if (sihirbazAdim < 3) {
+                sihirbazAdim += 1;
+                sihirbazCiz();
+            } else {
+                sonucEkraninaGec();
             }
         }
 
+        function sihirbazAmacSec(id) {
+            if (durum.amaclar.includes(id)) {
+                durum.amaclar = durum.amaclar.filter(x => x !== id);
+            } else {
+                durum.amaclar.push(id);
+            }
+            sihirbazCiz();
+        }
+
+        function amacModuDegisti(checked) {
+            durum.amacHepsiOlsun = checked;
+            if (mevcutGorunum === 'sihirbaz') sihirbazCiz();
+            else filtreleVeCiz(true);
+        }
+
+        function sihirbazPiyasaSec(id) {
+            durum.piyasaHizi = id;
+            sihirbazCiz();
+        }
+
+        function sihirbazBeklentiSec(id) {
+            durum.beklenti = id;
+            sihirbazCiz();
+        }
+
+        function sihirbazCiz() {
+            const icerik = document.getElementById('sihirbazIcerik');
+            const mevcutEslesme = aracMeta.filter(m => metaUyuyorMu(m, durum)).length;
+
+            document.getElementById('sihirbazAdimEtiket').textContent = `Adım ${sihirbazAdim} / 3`;
+            document.getElementById('sihirbazEslesmeEtiket').textContent = `${mevcutEslesme} araç eşleşiyor`;
+            document.getElementById('ilerlemeDolgu').style.width = `${(sihirbazAdim / 3) * 100}%`;
+            document.getElementById('sihirbazIleriBtn').textContent = sihirbazAdim === 3 ? 'Sonuçları Göster →' : 'Sonraki →';
+            document.getElementById('sihirbazSonucBtn').textContent = `Sonuçları Göster (${mevcutEslesme})`;
+
+            if (sihirbazAdim === 1) {
+                const kartlar = AMAC_SECENEKLERI.map(sec => {
+                    const secili = durum.amaclar.includes(sec.id);
+                    const testAmac = secili
+                        ? durum.amaclar
+                        : [...durum.amaclar, sec.id];
+                    const testDurum = { ...durum, amaclar: testAmac };
+                    const sayi = secili
+                        ? aracMeta.filter(m => metaUyuyorMu(m, durum)).length
+                        : (durum.amacHepsiOlsun
+                            ? aracMeta.filter(m => metaUyuyorMu(m, testDurum)).length
+                            : aracMeta.filter(m => metaUyuyorMu(m, { ...durum, amaclar: [sec.id] })).length);
+                    return `
+                        <button type="button" class="secenek-btn ${secili ? 'secili' : ''} ${sayi === 0 ? 'sifir-sonuc' : ''}" onclick="sihirbazAmacSec('${sec.id}')">
+                            <div class="secenek-metin">
+                                <span class="secenek-ad">${sec.ad}</span>
+                                <span class="secenek-aciklama">${sec.aciklama}</span>
+                            </div>
+                            <span class="secenek-sayac">${sayi}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                icerik.innerHTML = `
+                    <h2 class="sihirbaz-baslik">Aracı en çok hangi amaçla kullanacaksın?</h2>
+                    <p class="sihirbaz-alt">Birden fazla seçenek işaretleyebilirsin. İstersen doğrudan sonuçlara geçebilirsin.</p>
+                    <div class="secenek-grid">${kartlar}</div>
+                    <label class="mod-tik-kutusu">
+                        <input type="checkbox" ${durum.amacHepsiOlsun ? 'checked' : ''} onchange="amacModuDegisti(this.checked)">
+                        <div class="mod-tik-metin">
+                            <strong>Seçtiklerimin hepsi bir arada olsun</strong>
+                            <span>${durum.amacHepsiOlsun
+                                ? 'Açık: Sadece işaretlediğin tüm özellikleri aynı anda taşıyan araçlar gösterilir.'
+                                : 'Kapalı: İşaretlediğin özelliklerden herhangi birini taşıyan tüm araçlar gösterilir.'}</span>
+                        </div>
+                    </label>
+                `;
+            } else if (sihirbazAdim === 2) {
+                const kartlar = PIYASA_SECENEKLERI.map(sec => {
+                    const secili = durum.piyasaHizi === sec.id;
+                    const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, piyasaHizi: sec.id })).length;
+                    return `
+                        <button type="button" class="secenek-btn ${secili ? 'secili' : ''} ${sayi === 0 ? 'sifir-sonuc' : ''}" onclick="sihirbazPiyasaSec('${sec.id}')">
+                            <div class="secenek-metin">
+                                <span class="secenek-ad">${sec.ad}</span>
+                                <span class="secenek-aciklama">${sec.aciklama}</span>
+                            </div>
+                            <span class="secenek-sayac">${sayi}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                icerik.innerHTML = `
+                    <h2 class="sihirbaz-baslik">İkinci el piyasa hızı ne kadar önemli?</h2>
+                    <p class="sihirbaz-alt">Aracı satarken ne kadar hızlı elden çıkarmak istediğini seç.</p>
+                    <div class="secenek-grid">${kartlar}</div>
+                `;
+            } else {
+                const kartlar = BEKLENTI_SECENEKLERI.map(sec => {
+                    const secili = durum.beklenti === sec.id;
+                    const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, beklenti: sec.id })).length;
+                    return `
+                        <button type="button" class="secenek-btn ${secili ? 'secili' : ''} ${sayi === 0 ? 'sifir-sonuc' : ''}" onclick="sihirbazBeklentiSec('${sec.id}')">
+                            <div class="secenek-metin">
+                                <span class="secenek-ad">${sec.ad}</span>
+                                <span class="secenek-aciklama">${sec.aciklama}</span>
+                            </div>
+                            <span class="secenek-sayac">${sayi}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                icerik.innerHTML = `
+                    <h2 class="sihirbaz-baslik">Bir araçta ilk önceliğin ne?</h2>
+                    <p class="sihirbaz-alt">Seçiminden sonra Sahibinden tarzı fiyat, vites ve yakıt filtreleriyle sonucu daraltabilirsin.</p>
+                    <div class="secenek-grid">${kartlar}</div>
+                `;
+            }
+        }
+
+        /* =========================================================
+           8. SOL FİLTRE PANELİ & MOBİL ÇEKMECE
+           ========================================================= */
+        function mobilFiltreAc() {
+            document.getElementById('filtreSidebar').classList.add('mobil-acik');
+            document.getElementById('filtreOverlay').classList.add('acik');
+        }
+
+        function mobilFiltreKapat() {
+            document.getElementById('filtreSidebar').classList.remove('mobil-acik');
+            document.getElementById('filtreOverlay').classList.remove('acik');
+        }
+
+        function hizliFiyatSec(min, max) {
+            if (durum.minFiyat === min && durum.maxFiyat === max) {
+                durum.minFiyat = null;
+                durum.maxFiyat = null;
+            } else {
+                durum.minFiyat = min;
+                durum.maxFiyat = max;
+            }
+            document.getElementById('minFiyatInput').value = durum.minFiyat ?? '';
+            document.getElementById('maxFiyatInput').value = durum.maxFiyat ?? '';
+            filtreleVeCiz(true);
+        }
+
+        function fiyatInputDegisti() {
+            const minVal = document.getElementById('minFiyatInput').value.trim();
+            const maxVal = document.getElementById('maxFiyatInput').value.trim();
+            durum.minFiyat = minVal ? Number(minVal) : null;
+            durum.maxFiyat = maxVal ? Number(maxVal) : null;
+            filtreleVeCiz(true);
+        }
+
+        function diziFiltreToggle(alan, deger) {
+            if (durum[alan].includes(deger)) {
+                durum[alan] = durum[alan].filter(x => x !== deger);
+            } else {
+                durum[alan].push(deger);
+            }
+            filtreleVeCiz(true);
+        }
+
+        function tekliFiltreSec(alan, deger) {
+            durum[alan] = deger;
+            filtreleVeCiz(true);
+        }
+
+        function siralamaDegisti() {
+            durum.siralama = document.getElementById('siralamaSelect').value;
+            filtreleVeCiz(true);
+        }
+
+        function tumFiltreleriTemizle(yenidenCiz = true) {
+            durum.amaclar = [];
+            durum.amacHepsiOlsun = false;
+            durum.piyasaHizi = "Hepsi";
+            durum.beklenti = "Hepsi";
+            durum.vitesler = [];
+            durum.yakitlar = [];
+            durum.kasalar = [];
+            durum.minFiyat = null;
+            durum.maxFiyat = null;
+            durum.arama = "";
+            durum.siralama = "varsayilan";
+            document.getElementById('aramaGirdisi').value = '';
+            document.getElementById('minFiyatInput').value = '';
+            document.getElementById('maxFiyatInput').value = '';
+            document.getElementById('siralamaSelect').value = 'varsayilan';
+            if (yenidenCiz) filtreleVeCiz(true);
+        }
+
+        function sidebarFiltreleriniCiz() {
+            // Hızlı fiyat butonları
+            document.getElementById('hizliFiyatListesi').innerHTML = HIZLI_FIYATLAR.map(f => {
+                const secili = durum.minFiyat === f.min && durum.maxFiyat === f.max;
+                return `<button type="button" class="hizli-fiyat-btn ${secili ? 'secili' : ''}" onclick="hizliFiyatSec(${f.min === null ? 'null' : f.min}, ${f.max === null ? 'null' : f.max})">${f.etiket}</button>`;
+            }).join('');
+
+            // Vites
+            document.getElementById('filtreVitesListesi').innerHTML = VITES_SECENEKLERI.map(v => {
+                const secili = durum.vitesler.includes(v);
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, vitesler: [v] }, 'vites')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="checkbox" ${secili ? 'checked' : ''} onchange="diziFiltreToggle('vitesler', '${v}')">
+                            <span>${v}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Yakıt
+            document.getElementById('filtreYakitListesi').innerHTML = YAKIT_SECENEKLERI.map(y => {
+                const secili = durum.yakitlar.includes(y);
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, yakitlar: [y] }, 'yakit')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="checkbox" ${secili ? 'checked' : ''} onchange="diziFiltreToggle('yakitlar', '${y}')">
+                            <span>${y}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Kasa
+            document.getElementById('filtreKasaListesi').innerHTML = KASA_SECENEKLERI.map(k => {
+                const secili = durum.kasalar.includes(k);
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, kasalar: [k] }, 'kasa')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="checkbox" ${secili ? 'checked' : ''} onchange="diziFiltreToggle('kasalar', '${k}')">
+                            <span>${k}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Kullanım Amacı + VE/VEYA tiki
+            const amacHtml = AMAC_SECENEKLERI.map(a => {
+                const secili = durum.amaclar.includes(a.id);
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, amaclar: [a.id] }, 'amac')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="checkbox" ${secili ? 'checked' : ''} onchange="diziFiltreToggle('amaclar', '${a.id}')">
+                            <span>${a.ad}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+            document.getElementById('filtreAmacListesi').innerHTML = amacHtml + (durum.amaclar.length > 1 ? `
+                <label class="filtre-secenek-satir" style="margin-top:6px;padding:6px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;">
+                    <span class="filtre-secenek-sol">
+                        <input type="checkbox" ${durum.amacHepsiOlsun ? 'checked' : ''} onchange="amacModuDegisti(this.checked)">
+                        <span style="font-size:11.5px;font-weight:700;color:#78350f;">Hepsi bir arada olsun</span>
+                    </span>
+                </label>
+            ` : '');
+
+            // Piyasa Hızı
+            document.getElementById('filtrePiyasaListesi').innerHTML = PIYASA_SECENEKLERI.map(p => {
+                const secili = durum.piyasaHizi === p.id;
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, piyasaHizi: p.id }, 'piyasa')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="radio" name="piyasaRadio" ${secili ? 'checked' : ''} onchange="tekliFiltreSec('piyasaHizi', '${p.id}')">
+                            <span>${p.id === 'Hepsi' ? 'Hepsi Olur' : p.id}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+
+            // Öncelikli Beklenti
+            document.getElementById('filtreBeklentiListesi').innerHTML = BEKLENTI_SECENEKLERI.map(b => {
+                const secili = durum.beklenti === b.id;
+                const sayi = aracMeta.filter(m => metaUyuyorMu(m, { ...durum, beklenti: b.id }, 'beklenti')).length;
+                return `
+                    <label class="filtre-secenek-satir">
+                        <span class="filtre-secenek-sol">
+                            <input type="radio" name="beklentiRadio" ${secili ? 'checked' : ''} onchange="tekliFiltreSec('beklenti', '${b.id}')">
+                            <span>${b.id === 'Hepsi' ? 'Hepsi Olur' : b.ad}</span>
+                        </span>
+                        <span class="filtre-adet">(${sayi})</span>
+                    </label>
+                `;
+            }).join('');
+        }
+
+        function aktifFiltreChipCiz() {
+            const chipler = [];
+            durum.amaclar.forEach(a => chipler.push({ etiket: a, sil: () => diziFiltreToggle('amaclar', a) }));
+            if (durum.amaclar.length > 1 && durum.amacHepsiOlsun) {
+                chipler.push({ etiket: "Amaç: Hepsi Bir Arada", sil: () => amacModuDegisti(false) });
+            }
+            if (durum.piyasaHizi !== "Hepsi") chipler.push({ etiket: durum.piyasaHizi, sil: () => tekliFiltreSec('piyasaHizi', 'Hepsi') });
+            if (durum.beklenti !== "Hepsi") chipler.push({ etiket: durum.beklenti, sil: () => tekliFiltreSec('beklenti', 'Hepsi') });
+            durum.vitesler.forEach(v => chipler.push({ etiket: v, sil: () => diziFiltreToggle('vitesler', v) }));
+            durum.yakitlar.forEach(y => chipler.push({ etiket: y, sil: () => diziFiltreToggle('yakitlar', y) }));
+            durum.kasalar.forEach(k => chipler.push({ etiket: k, sil: () => diziFiltreToggle('kasalar', k) }));
+            if (durum.minFiyat !== null || durum.maxFiyat !== null) {
+                const minY = durum.minFiyat ? durum.minFiyat.toLocaleString('tr-TR') : '0';
+                const maxY = durum.maxFiyat ? durum.maxFiyat.toLocaleString('tr-TR') : '∞';
+                chipler.push({
+                    etiket: `${minY} - ${maxY} TL`,
+                    sil: () => {
+                        durum.minFiyat = null;
+                        durum.maxFiyat = null;
+                        document.getElementById('minFiyatInput').value = '';
+                        document.getElementById('maxFiyatInput').value = '';
+                        filtreleVeCiz(true);
+                    }
+                });
+            }
+            if (durum.arama.trim()) {
+                chipler.push({
+                    etiket: `"${durum.arama.trim()}"`,
+                    sil: () => {
+                        durum.arama = '';
+                        document.getElementById('aramaGirdisi').value = '';
+                        filtreleVeCiz(true);
+                    }
+                });
+            }
+
+            const rozet = document.getElementById('mobilFiltreRozet');
+            if (chipler.length > 0) {
+                rozet.classList.remove('gizli');
+                rozet.textContent = chipler.length;
+            } else {
+                rozet.classList.add('gizli');
+            }
+
+            const bar = document.getElementById('aktifFiltreBar');
+            bar.innerHTML = '';
+            chipler.forEach(c => {
+                const el = document.createElement('span');
+                el.className = 'aktif-chip';
+                el.innerHTML = `${c.etiket} `;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = '×';
+                btn.onclick = c.sil;
+                el.appendChild(btn);
+                bar.appendChild(el);
+            });
+            if (chipler.length > 1) {
+                const temizle = document.createElement('button');
+                temizle.type = 'button';
+                temizle.className = 'aktif-chip-temizle';
+                temizle.textContent = 'Tümünü Temizle';
+                temizle.onclick = () => tumFiltreleriTemizle(true);
+                bar.appendChild(temizle);
+            }
+        }
+
+        function sonucOzetCiz(tamAdet) {
+            const ozet = document.getElementById('sonucOzetYazi');
+            const uyari = document.getElementById('yakinSonucUyari');
+            if (yakinEslesmeAktif) {
+                ozet.innerHTML = `Tam eşleşme: <strong>0 araç</strong> (en yakın <strong>${aktifMetaListe.length}</strong> alternatif gösteriliyor)`;
+                uyari.classList.remove('gizli');
+                uyari.innerHTML = `
+                    <strong>Tam eşleşme bulunamadı ama kriterlerinize en yakın araçlar şunlar:</strong>
+                    Filtrelerden birini kaldırarak veya "Hepsi bir arada olsun" tikini kapatarak daha fazla sonuç görebilirsiniz.
+                `;
+            } else {
+                uyari.classList.add('gizli');
+                ozet.innerHTML = `Toplam <strong>${tamAdet}</strong> araç senaryosu listeleniyor`;
+            }
+        }
+
+        /* =========================================================
+           9. 2 KATMANLI ARAÇ KARTLARI, YOUTUBE & SAYFALAMA
+           ========================================================= */
         function kartAcKapat(gercekIndex) {
             const kart = document.getElementById(`kart-${gercekIndex}`);
             const buton = document.getElementById(`ac-btn-${gercekIndex}`);
+            if (!kart || !buton) return;
             const acikMi = kart.classList.contains('acik-kart');
-
             if (acikMi) {
                 kart.classList.remove('acik-kart');
                 buton.textContent = 'İncele ▾';
@@ -243,11 +1057,11 @@
 
             mevcutKutu.innerHTML = `
                 <div class="video-oran-kutusu">
-                    <iframe 
-                        src="${embedUrl}" 
-                        title="${item.markaModel} Kesiti" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    <iframe
+                        src="${embedUrl}"
+                        title="${item.markaModel} Kesiti"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen>
                     </iframe>
                 </div>
@@ -259,14 +1073,14 @@
 
         function sayfaDegistir(yeniSayfa) {
             mevcutSayfa = yeniSayfa;
-            satirlariCiz(aktifListe);
+            satirlariCiz(aktifMetaListe);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function sayfalamaCiz(toplamKayit) {
-            sayfalamaAlani.innerHTML = '';
+            const alan = document.getElementById('sayfalamaAlani');
+            alan.innerHTML = '';
             const toplamSayfa = Math.ceil(toplamKayit / SAYFA_BASINA_ARAC);
-
             if (toplamSayfa <= 1) return;
 
             const oncekiBtn = document.createElement('button');
@@ -274,14 +1088,14 @@
             oncekiBtn.textContent = '‹ Önceki';
             oncekiBtn.disabled = mevcutSayfa === 1;
             oncekiBtn.onclick = () => sayfaDegistir(mevcutSayfa - 1);
-            sayfalamaAlani.appendChild(oncekiBtn);
+            alan.appendChild(oncekiBtn);
 
             for (let i = 1; i <= toplamSayfa; i++) {
                 const btn = document.createElement('button');
                 btn.className = 'sayfa-btn' + (i === mevcutSayfa ? ' aktif-sayfa' : '');
                 btn.textContent = i;
                 btn.onclick = () => sayfaDegistir(i);
-                sayfalamaAlani.appendChild(btn);
+                alan.appendChild(btn);
             }
 
             const sonrakiBtn = document.createElement('button');
@@ -289,25 +1103,25 @@
             sonrakiBtn.textContent = 'Sonraki ›';
             sonrakiBtn.disabled = mevcutSayfa === toplamSayfa;
             sonrakiBtn.onclick = () => sayfaDegistir(mevcutSayfa + 1);
-            sayfalamaAlani.appendChild(sonrakiBtn);
+            alan.appendChild(sonrakiBtn);
         }
 
-        function satirlariCiz(liste) {
+        function satirlariCiz(metaListe) {
+            const satirListesi = document.getElementById('satirListesi');
             satirListesi.innerHTML = '';
-            kayitSayaci.textContent = `(${liste.length} senaryo)`;
 
-            if (liste.length === 0) {
-                satirListesi.innerHTML = '<div class="bos-satir">Seçilen filtrelere ve arama kriterine uygun kayıt bulunamadı.</div>';
-                sayfalamaAlani.innerHTML = '';
+            if (metaListe.length === 0) {
+                satirListesi.innerHTML = '<div class="bos-satir">Kayıt bulunamadı.</div>';
+                document.getElementById('sayfalamaAlani').innerHTML = '';
                 return;
             }
 
             const baslangic = (mevcutSayfa - 1) * SAYFA_BASINA_ARAC;
-            const bitis = baslangic + SAYFA_BASINA_ARAC;
-            const sayfaOgeleri = liste.slice(baslangic, bitis);
+            const sayfaOgeleri = metaListe.slice(baslangic, baslangic + SAYFA_BASINA_ARAC);
 
-            sayfaOgeleri.forEach((item) => {
-                const gercekIndex = videoVerileri.indexOf(item);
+            sayfaOgeleri.forEach(meta => {
+                const item = meta.item;
+                const gercekIndex = meta.idx;
                 const kapsayici = document.createElement('div');
                 kapsayici.className = 'satir-kapsayici';
                 kapsayici.id = `kart-${gercekIndex}`;
@@ -318,7 +1132,6 @@
                     : `<span class="yt-mini-rozet">▶ YouTube</span><span class="kesit-bilgi-notu">Uzman Yorumu Kesiti</span>`;
 
                 kapsayici.innerHTML = `
-                    <!-- 1. 2 KATMANLI SADE KAPALI ŞERİT -->
                     <div class="hikaye-bolumu" onclick="kartAcKapat(${gercekIndex})">
                         <div class="sol-ozet-grup">
                             ${item.resimUrl ? `
@@ -328,40 +1141,36 @@
                             <div class="hikaye-metin-grubu">
                                 <p class="hikaye-metni">${item.hikaye}</p>
                                 ${item.gercekSoru ? `<p class="gercek-soru-ozet">↳ Yayında sorulan: "${item.gercekSoru}"</p>` : ''}
+                                <div class="kart-mini-etiketler">
+                                    <span class="kart-rozet ${meta.piyasaHizi === 'Çeyrek Altın' ? 'piyasa-hizli' : ''}">${meta.piyasaHizi}</span>
+                                    <span class="kart-rozet">${item.sanziman}</span>
+                                    <span class="kart-rozet">${item.yakit}</span>
+                                </div>
                             </div>
                         </div>
                         <div class="ozet-sag-grup">
                             <span class="ozet-arac-etiket">${item.markaModel}</span>
                             <span class="ozet-fiyat-etiket">${item.fiyat}</span>
-                            <button type="button" id="ac-btn-${gercekIndex}" class="ac-kapat-btn">
-                                İncele ▾
-                            </button>
+                            <button type="button" id="ac-btn-${gercekIndex}" class="ac-kapat-btn">İncele ▾</button>
                         </div>
                     </div>
 
-                    <!-- AÇILIR DETAY GÖVDESİ -->
                     <div class="kart-detay-govde">
-                        <!-- Yayındaki Orijinal İzleyici Sorusu (Tam Metin) -->
                         ${item.gercekSoru ? `
                         <div class="gercek-soru-tam-kutu">
                             <span class="gercek-soru-etiket">Yayındaki İzleyici Sorusu:</span>
                             <span class="gercek-soru-tam-metin">"${item.gercekSoru}"</span>
                         </div>` : ''}
 
-                        <!-- Bütünleşik YouTube Kanal ve Kesit Butonu Barı -->
                         <div class="kesit-aksiyon-bar">
-                            <div class="kanal-bilgi-grubu">
-                                ${kanalBilgisi}
-                            </div>
+                            <div class="kanal-bilgi-grubu">${kanalBilgisi}</div>
                             <button type="button" id="video-btn-${gercekIndex}" class="video-link-btn" data-varsayilan-metin="${butonMetni}" onclick="oynaticiAcKapat(${gercekIndex}, this)">
                                 ${YT_IKON_SVG}<span>${butonMetni}</span>
                             </button>
                         </div>
 
-                        <!-- Gömülü Oynatıcı -->
                         <div id="oynatici-${gercekIndex}" class="gomulu-oynatici-alani"></div>
 
-                        <!-- 2. ORTA KATMAN: Sol Fotoğraf + Sağ Dar Kutucuklar -->
                         <div class="orta-bolum">
                             ${item.resimUrl ? `
                             <div class="arac-foto-kutusu">
@@ -399,7 +1208,6 @@
                             </div>
                         </div>
 
-                        <!-- 3. ALT KATMAN: Kutucuksuz 3 + 3 Detay Bilgiler -->
                         <div class="detay-bolumu">
                             <div class="detay-sutun">
                                 <div class="detay-madde"><strong>Tutulan Donanım:</strong> ${item.tutulanDonanim}</div>
@@ -413,7 +1221,6 @@
                             </div>
                         </div>
 
-                        <!-- 4. EN ALT ŞERİT: Yumuşak Altın/Kehribar Vurgulu İlan Linki -->
                         ${item.filtreliIlanLinki ? `
                         <div class="ilan-seridi">
                             <a href="${item.filtreliIlanLinki}" target="_blank" rel="noopener noreferrer" class="ilan-link-btn">
@@ -425,60 +1232,19 @@
                 satirListesi.appendChild(kapsayici);
             });
 
-            sayfalamaCiz(liste.length);
+            sayfalamaCiz(metaListe.length);
         }
 
-        function filtrele() {
-            const hamArama = aramaGirdisi.value.trim();
-            mevcutSayfa = 1;
+        /* =========================================================
+           10. BAŞLATMA
+           ========================================================= */
+        document.getElementById('aramaGirdisi').addEventListener('input', (e) => {
+            durum.arama = e.target.value;
+            filtreleVeCiz(true);
+        });
 
-            aktifListe = videoVerileri.filter(item => {
-                const ozelEtiketler = (item.etiketler || []).map(e => metinNormalize(e));
-                const noktasizFiyat = (item.fiyat || '').replace(/\./g, '');
-                const virgulsuzFiyat = (item.fiyat || '').replace(/\./g, ',');
-
-                const hamHavuz = `${item.hikaye} ${item.gercekSoru || ''} ${item.kanal || ''} ${(item.etiketler || []).join(' ')} ${item.markaModel} ${item.yilAraligi} ${item.kmAraligi} ${item.yakit} ${item.motorGucu} ${item.sanziman} ${item.sanzimanDetay || ''} ${item.fiyat} ${noktasizFiyat} ${virgulsuzFiyat} ${item.tutulanDonanim} ${item.kasaTipi} ${item.kontrolNoktasi} ${item.satisHizi}`;
-                const havuz = metinNormalize(hamHavuz);
-                const havuzBosluksuz = havuz.replace(/\s+/g, '');
-                const havuzKelimeleri = Array.from(new Set(metinSade(hamHavuz).split(/[^a-z0-9]+/).filter(Boolean)));
-
-                const etiketUyumu = seciliEtiketler.every(secili => {
-                    const arananEtiket = metinNormalize(secili).split(' ')[0];
-                    if (arananEtiket === "az") {
-                        return ozelEtiketler.some(e => e.includes("az yakan")) || havuz.includes("az yak");
-                    }
-                    if (arananEtiket === "sorunsuz") {
-                        return ozelEtiketler.some(e => e.includes("sorunsuz")) || havuz.includes("sorunsuz") || havuz.includes("sorun cikarma");
-                    }
-                    return ozelEtiketler.some(e => e.includes(arananEtiket)) || havuz.includes(arananEtiket);
-                });
-
-                if (!etiketUyumu) return false;
-
-                if (!hamArama) return true;
-                const kelimeler = hamArama
-                    .split(/\s+/)
-                    .filter(k => k && !ARAMA_BOS_KELIMELER.has(k.replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()));
-
-                if (kelimeler.length === 0) return true;
-
-                return kelimeler.every(k => {
-                    const normKelime = metinSade(k);
-                    return (
-                        havuz.includes(normKelime) ||
-                        havuzBosluksuz.includes(normKelime) ||
-                        kelimeYakinMi(normKelime, havuzKelimeleri)
-                    );
-                });
-            });
-
-            satirlariCiz(aktifListe);
-        }
-
-        aramaGirdisi.addEventListener('input', filtrele);
-        aramaGirdisi.addEventListener('keyup', filtrele);
-        filtreChipOlustur();
-        satirlariCiz(videoVerileri);
+        anaEkraniHazirla();
+        sidebarFiltreleriniCiz();
     </script>
 </body>
 </html>
